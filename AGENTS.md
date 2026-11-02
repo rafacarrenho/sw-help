@@ -1,5 +1,18 @@
 # SW Help
 
+## Fluxo Superpowers
+
+- Antes de iniciar qualquer tarefa, carregar `superpowers:using-superpowers`.
+- Aplicar todas as skills do Superpowers pertinentes à tarefa.
+- Carregar também as skills do projeto quando aplicáveis, conforme as regras abaixo.
+- As instruções do usuário e as regras deste projeto têm precedência sobre as
+  orientações das skills.
+- Se o Superpowers estiver indisponível, informar explicitamente; nunca ignorá-lo
+  silenciosamente. O plugin deve estar instalado no ambiente Codex de cada máquina.
+- Quando a direção já estiver definida ou aprovada pelo usuário, seguir para a
+  implementação sem solicitar uma nova confirmação, conforme a regra de
+  desenvolvimento abaixo.
+
 ## Skills do projeto
 
 Antes de tarefas de SEO, tráfego orgânico, indexação, sitemap ou análise de
