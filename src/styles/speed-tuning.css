@@ -495,7 +495,8 @@
 }
 
 @media (max-width: 1120px) {
-  .speed-tuning-flow {
+  .speed-tuning-flow,
+  .speed-tuning-flow[data-slot-count='4'] {
     grid-template-columns: 1fr;
     row-gap: 40px;
   }

@@ -735,3 +735,41 @@ test('empilha os slots no mobile sem criar rolagem horizontal', async ({
     ),
   ).toBeTruthy();
 });
+
+test('empilha os slots de Siege, Arena e RTA em telas menores', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop');
+  for (const width of [390, 768, 1120]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/pt/summoners-war/spd-tuning');
+    for (const mode of ['Siege', 'Arena', 'RTA']) {
+      await page
+        .locator('.speed-tuning-mode label')
+        .filter({ hasText: mode })
+        .click();
+      const slots = page.locator('[data-tuning-slot]:visible');
+      await expect(slots).toHaveCount(mode === 'Siege' ? 3 : 4);
+      const boxes = await slots.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const { x, y, width, height } = node.getBoundingClientRect();
+          return { x, y, width, height };
+        }),
+      );
+      for (let index = 1; index < boxes.length; index++) {
+        expect(boxes[index]!.y).toBeGreaterThanOrEqual(
+          boxes[index - 1]!.y + boxes[index - 1]!.height,
+        );
+        expect(Math.abs(boxes[index]!.x - boxes[0]!.x)).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(boxes[index]!.width - boxes[0]!.width),
+        ).toBeLessThanOrEqual(1);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+  }
+});
