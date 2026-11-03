@@ -188,7 +188,6 @@ test('dropdown permanece utilizável com a sidebar recolhida', async ({
   test.skip(testInfo.project.name !== 'desktop');
 
   await page.goto('/');
-  await page.getByRole('button', { name: 'Collapse sidebar' }).click();
 
   const toggle = page.locator('[data-language-toggle]');
   await expect(page.locator('.language-current')).toBeHidden();

@@ -310,15 +310,9 @@ const serializedStructuredData = JSON.stringify(
       ></script>
     )}
     <script is:inline>
-      try {
-        if (
-          window.matchMedia('(min-width: 761px)').matches &&
-          (window.localStorage.getItem('playerdojo:sidebar-collapsed') ??
-            window.localStorage.getItem('sw-help:sidebar-collapsed')) === 'true'
-        ) {
-          document.documentElement.classList.add('nav-collapsed');
-        }
-      } catch {}
+      if (window.matchMedia('(min-width: 761px)').matches) {
+        document.documentElement.classList.add('nav-collapsed');
+      }
     </script>
   </head>
   <body
@@ -355,7 +349,12 @@ const serializedStructuredData = JSON.stringify(
       </a>
       <span class="mobile-header-spacer" aria-hidden="true"></span>
     </header>
-    <aside class="sidebar" id="app-sidebar" data-sidebar>
+    <aside
+      class="sidebar"
+      id="app-sidebar"
+      aria-label={messages.layout.tools}
+      data-sidebar
+    >
       <div class="sidebar-header">
         <a
           href={routePath('portalHome', locale)}
@@ -568,6 +567,14 @@ const serializedStructuredData = JSON.stringify(
     </div>
     <noscript>
       <style>
+        .workspace {
+          margin-left: 264px;
+        }
+        @media (max-width: 760px) {
+          .workspace {
+            margin-left: 0;
+          }
+        }
         .language-menu,
         .game-menu {
           position: static !important;
@@ -638,36 +645,8 @@ const serializedStructuredData = JSON.stringify(
         document.querySelectorAll<HTMLElement>('[data-nav-label]');
       const mobileMedia = window.matchMedia('(max-width: 760px)');
       const navigationMessages = document.body.dataset;
-      const navigationStorageKey = 'playerdojo:sidebar-collapsed';
-      const legacyNavigationStorageKey = 'sw-help:sidebar-collapsed';
-      const readDesktopPreference = () => {
-        try {
-          const currentPreference =
-            window.localStorage.getItem(navigationStorageKey);
-          if (currentPreference !== null) return currentPreference === 'true';
-
-          const legacyPreference = window.localStorage.getItem(
-            legacyNavigationStorageKey,
-          );
-          if (legacyPreference !== null) {
-            window.localStorage.setItem(navigationStorageKey, legacyPreference);
-            window.localStorage.removeItem(legacyNavigationStorageKey);
-          }
-          return legacyPreference === 'true';
-        } catch {
-          return false;
-        }
-      };
-      const storeDesktopPreference = () => {
-        try {
-          window.localStorage.setItem(
-            navigationStorageKey,
-            String(desktopCollapsed),
-          );
-        } catch {}
-      };
-      let desktopCollapsed = readDesktopPreference();
-      let mobileOpen = false;
+      let desktopCollapsed = true;
+      let navigationOpen = false;
       let tooltipOwner: HTMLElement | null = null;
 
       const closeGameMenu = (restoreFocus = false) => {
@@ -741,28 +720,33 @@ const serializedStructuredData = JSON.stringify(
 
         closeLanguageMenu();
         closeGameMenu();
+        hideNavTooltip();
+        document.body.classList.toggle('mobile-nav-open', navigationOpen);
+        const workspace = document.querySelector<HTMLElement>('.workspace');
+        const mobileHeader =
+          document.querySelector<HTMLElement>('.mobile-header');
+        if (workspace) workspace.inert = navigationOpen;
+        if (mobileHeader) mobileHeader.inert = navigationOpen;
 
         if (mobileMedia.matches) {
           document.documentElement.classList.remove('nav-collapsed');
-          document.body.classList.toggle('mobile-nav-open', mobileOpen);
-          mobileToggle.inert = mobileOpen;
-          mobileToggle.setAttribute('aria-expanded', String(mobileOpen));
+          document.body.classList.toggle('mobile-nav-open', navigationOpen);
+          mobileToggle.inert = navigationOpen;
+          mobileToggle.setAttribute('aria-expanded', String(navigationOpen));
           mobileToggle.setAttribute(
             'aria-label',
-            mobileOpen
+            navigationOpen
               ? navigationMessages.closeMenu || ''
               : navigationMessages.openMenu || '',
           );
-          sidebar.inert = !mobileOpen;
-          sidebar.setAttribute('aria-hidden', String(!mobileOpen));
+          sidebar.inert = !navigationOpen;
+          sidebar.setAttribute('aria-hidden', String(!navigationOpen));
           sidebar.setAttribute('role', 'dialog');
           sidebar.setAttribute('aria-modal', 'true');
           return;
         }
 
-        mobileOpen = false;
-        hideNavTooltip();
-        document.body.classList.remove('mobile-nav-open');
+        desktopCollapsed = !navigationOpen;
         document.documentElement.classList.toggle(
           'nav-collapsed',
           desktopCollapsed,
@@ -770,8 +754,13 @@ const serializedStructuredData = JSON.stringify(
         mobileToggle.inert = false;
         sidebar.inert = false;
         sidebar.removeAttribute('aria-hidden');
-        sidebar.removeAttribute('role');
-        sidebar.removeAttribute('aria-modal');
+        if (navigationOpen) {
+          sidebar.setAttribute('role', 'dialog');
+          sidebar.setAttribute('aria-modal', 'true');
+        } else {
+          sidebar.removeAttribute('role');
+          sidebar.removeAttribute('aria-modal');
+        }
         desktopToggle.setAttribute('aria-expanded', String(!desktopCollapsed));
         desktopToggle.setAttribute(
           'aria-label',
@@ -784,28 +773,30 @@ const serializedStructuredData = JSON.stringify(
           : navigationMessages.collapseSidebar || '';
       };
 
-      const openMobileNavigation = () => {
-        if (!mobileMedia.matches) return;
-        mobileOpen = true;
+      const openNavigation = () => {
+        navigationOpen = true;
         syncNavigation();
-        window.requestAnimationFrame(() => mobileClose?.focus());
+        window.requestAnimationFrame(() => {
+          (mobileMedia.matches ? mobileClose : desktopToggle)?.focus();
+        });
       };
 
-      const closeMobileNavigation = (restoreFocus = true) => {
-        if (!mobileOpen) return;
-        mobileOpen = false;
+      const closeNavigation = (restoreFocus = true) => {
+        if (!navigationOpen) return;
+        navigationOpen = false;
         syncNavigation();
-        if (restoreFocus) mobileToggle?.focus();
+        if (restoreFocus) {
+          (mobileMedia.matches ? mobileToggle : desktopToggle)?.focus();
+        }
       };
 
       desktopToggle?.addEventListener('click', () => {
-        desktopCollapsed = !desktopCollapsed;
-        storeDesktopPreference();
-        syncNavigation();
+        if (navigationOpen) closeNavigation();
+        else openNavigation();
       });
-      mobileToggle?.addEventListener('click', openMobileNavigation);
-      mobileClose?.addEventListener('click', () => closeMobileNavigation());
-      backdrop?.addEventListener('click', () => closeMobileNavigation());
+      mobileToggle?.addEventListener('click', openNavigation);
+      mobileClose?.addEventListener('click', () => closeNavigation());
+      backdrop?.addEventListener('click', () => closeNavigation());
       gameToggle?.addEventListener('click', (event) => {
         event.stopPropagation();
         if (gameRoot?.hasAttribute('data-game-open')) {
@@ -869,7 +860,7 @@ const serializedStructuredData = JSON.stringify(
         }
       });
       sidebar?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-        link.addEventListener('click', () => closeMobileNavigation(false));
+        link.addEventListener('click', () => closeNavigation(false));
       });
       tooltipItems.forEach((item) => {
         item.addEventListener('mouseenter', () => showNavTooltip(item));
@@ -880,14 +871,18 @@ const serializedStructuredData = JSON.stringify(
       window.addEventListener('scroll', () => hideNavTooltip(), true);
       window.addEventListener('resize', () => hideNavTooltip());
       mobileMedia.addEventListener('change', () => {
-        mobileOpen = false;
+        const wasOpen = navigationOpen;
+        navigationOpen = false;
         syncNavigation();
+        if (wasOpen) {
+          (mobileMedia.matches ? mobileToggle : desktopToggle)?.focus();
+        }
       });
       document.addEventListener('keydown', (event) => {
-        if (!mobileOpen || !sidebar) return;
+        if (!navigationOpen || !sidebar) return;
         if (event.key === 'Escape') {
           event.preventDefault();
-          closeMobileNavigation();
+          closeNavigation();
           return;
         }
         if (event.key !== 'Tab') return;
@@ -896,7 +891,12 @@ const serializedStructuredData = JSON.stringify(
           sidebar.querySelectorAll<HTMLElement>(
             'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
           ),
-        ).filter((element) => !element.hidden);
+        ).filter(
+          (element) =>
+            !element.hidden &&
+            element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== 'hidden',
+        );
         const first = focusable[0];
         const last = focusable.at(-1);
         if (!first || !last) return;

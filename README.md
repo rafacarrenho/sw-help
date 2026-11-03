@@ -32,6 +32,15 @@ O domínio canônico de produção é `https://www.playerdojo.com`. Configure o
 domínio raiz `https://playerdojo.com` no provedor para redirecionar com status
 301 ou 308 para o host com `www`, preservando caminho e query string.
 
+## Search Console no Codex
+
+O MCP local `search-console` permite consultar `sc-domain:playerdojo.com` com
+acesso somente de leitura. Consulte o [guia de instalação, autenticação,
+verificação e análise](docs/operations/search-console-mcp.md) e a
+[skill de SEO do projeto](.codex/skills/playerdojo-search-console/SKILL.md).
+A instalação e a autorização Google pertencem ao ambiente Codex de cada máquina;
+não fazem parte das dependências ou do frontend do PlayerDojo.
+
 ## Publicidade Adsterra
 
 O layout reserva um banner Adsterra em todas as páginas. O tag permanece

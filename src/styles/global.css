@@ -104,8 +104,7 @@ p {
 .skip-link:focus {
   top: 10px;
 }
-.mobile-header,
-.sidebar-backdrop {
+.mobile-header {
   display: none;
 }
 .sidebar {
@@ -535,8 +534,39 @@ p {
   box-shadow: 0 0 0 3px #91b79a0a;
 }
 .workspace {
-  margin-left: var(--sidebar-width);
-  transition: margin-left 180ms ease;
+  margin-left: 80px;
+}
+/* The expanded panel overlays the fixed-width navigation rail. */
+html {
+  scrollbar-gutter: stable;
+}
+.sidebar-backdrop {
+  position: fixed;
+  z-index: 11;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #050607b8;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+body.mobile-nav-open {
+  overflow: hidden;
+}
+body.mobile-nav-open .sidebar {
+  z-index: 12;
+  box-shadow: 24px 0 70px #0009;
+}
+body.mobile-nav-open .sidebar-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 html.nav-collapsed {
   --sidebar-width: 80px;
@@ -2681,6 +2711,7 @@ body.privacy-modal-open {
     padding: 20px 0 0;
   }
   .site-footer-main {
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
   .site-footer-links {
@@ -2819,33 +2850,8 @@ body.privacy-modal-open {
   .sidebar-note {
     padding: 16px 14px;
   }
-  .sidebar-backdrop {
-    position: fixed;
-    z-index: 11;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    background: #050607b8;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      opacity 220ms ease,
-      visibility 220ms ease;
-  }
-  body.mobile-nav-open {
-    overflow: hidden;
-    touch-action: none;
-  }
   body.mobile-nav-open .sidebar {
     transform: translateX(0);
-  }
-  body.mobile-nav-open .sidebar-backdrop {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
   }
   .workspace {
     margin-left: 0;

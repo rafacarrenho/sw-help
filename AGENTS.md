@@ -20,6 +20,13 @@ demanda, ler `.codex/skills/playerdojo-search-console/SKILL.md` e seguir a
 rotina documentada ali. A propriedade canônica é
 `sc-domain:playerdojo.com`.
 
+Consultar também `docs/operations/search-console-mcp.md` para instalação,
+autenticação, segurança e verificação do MCP local `search-console`. Usar o
+mapeamento de ferramentas desse guia ao aplicar a skill, que contém nomes da
+integração anterior. Se o acesso funcionar, não reinstalar nem refazer o login.
+Não copiar credenciais para o projeto ou frontend. Alterações desta configuração
+e documentação só devem ser commitadas após aprovação explícita do usuário.
+
 ## Identidade Git
 
 Este é um projeto pessoal de Rafael Carrenho.

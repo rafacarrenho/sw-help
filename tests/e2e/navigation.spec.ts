@@ -30,7 +30,6 @@ test('seletor de jogos continua acessível com a sidebar recolhida', async ({
   test.skip(testInfo.project.name !== 'desktop');
 
   await page.goto('/pt');
-  await page.getByRole('button', { name: 'Recolher menu lateral' }).click();
 
   const selector = page.locator('.sidebar [data-game-toggle]');
   await expect(selector).toBeVisible();
@@ -48,52 +47,17 @@ test('seletor de jogos continua acessível com a sidebar recolhida', async ({
   );
 });
 
-test('desktop persiste a escolha entre páginas e recargas', async ({
+test('desktop inicia recolhido e retorna ao mesmo estado após navegar', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
-
+  await page.addInitScript(() => {
+    localStorage.setItem('playerdojo:sidebar-collapsed', 'false');
+  });
   await page.goto('/pt/summoners-war');
   const sidebar = page.locator('[data-sidebar]');
-  const workspace = page.locator('.workspace');
-  const toggle = page.getByRole('button', { name: 'Recolher menu lateral' });
-  const brandSymbol = page.locator('.sidebar .brand-symbol');
-
-  await expect(sidebar).toHaveCSS('width', '264px');
-  await expect(workspace).toHaveCSS('margin-left', '264px');
-  const expandedToggleBox = await toggle.boundingBox();
-  const expandedBrandBox = await brandSymbol.boundingBox();
-  expect(expandedToggleBox).not.toBeNull();
-  expect(expandedBrandBox).not.toBeNull();
-  expect(
-    Math.abs(
-      expandedToggleBox!.y +
-        expandedToggleBox!.height / 2 -
-        (expandedBrandBox!.y + expandedBrandBox!.height / 2),
-    ),
-  ).toBeLessThanOrEqual(1);
-
-  await toggle.click();
-  await expect(page.locator('html')).toHaveClass(/nav-collapsed/);
   await expect(sidebar).toHaveCSS('width', '80px');
-  await expect(workspace).toHaveCSS('margin-left', '80px');
-  await expect(
-    page.getByRole('button', { name: 'Expandir menu lateral' }),
-  ).toHaveAttribute('aria-expanded', 'false');
-  const collapsedToggleBox = await page
-    .getByRole('button', { name: 'Expandir menu lateral' })
-    .boundingBox();
-  const collapsedBrandBox = await brandSymbol.boundingBox();
-  expect(collapsedToggleBox).not.toBeNull();
-  expect(collapsedBrandBox).not.toBeNull();
-  expect(
-    Math.abs(
-      collapsedToggleBox!.x +
-        collapsedToggleBox!.width / 2 -
-        (collapsedBrandBox!.x + collapsedBrandBox!.width / 2),
-    ),
-  ).toBeLessThanOrEqual(1);
-
+  await expect(page.locator('.workspace')).toHaveCSS('margin-left', '80px');
   const catalogLink = page.getByRole('link', {
     name: 'Catálogo de Monstros',
     exact: true,
@@ -102,29 +66,20 @@ test('desktop persiste a escolha entre páginas e recargas', async ({
   await catalogLink.hover();
   await expect(tooltip).toHaveText('Catálogo de Monstros');
   await expect(tooltip).toHaveClass(/is-visible/);
-  await expect
-    .poll(async () => (await tooltip.boundingBox())?.x ?? 0)
-    .toBeGreaterThanOrEqual(90);
   await catalogLink.focus();
   await expect(catalogLink).toHaveAttribute('aria-describedby', 'nav-tooltip');
-
+  await page.getByRole('button', { name: 'Expandir menu lateral' }).click();
+  await expect(sidebar).toHaveCSS('width', '264px');
   await catalogLink.click();
   await expect(page).toHaveURL(/\/pt\/summoners-war\/monstros$/);
   await expect(sidebar).toHaveCSS('width', '80px');
-  await expect(page.locator('html')).toHaveClass(/nav-collapsed/);
-  expect(
-    await page.evaluate(() =>
-      window.localStorage.getItem('playerdojo:sidebar-collapsed'),
-    ),
-  ).toBe('true');
-
   await page.getByRole('button', { name: 'Expandir menu lateral' }).click();
   await page.reload();
-  await expect(sidebar).toHaveCSS('width', '264px');
-  await expect(page.locator('html')).not.toHaveClass(/nav-collapsed/);
+  await expect(sidebar).toHaveCSS('width', '80px');
+  await expect(page.locator('body')).not.toHaveClass(/mobile-nav-open/);
   expect(
     await page.evaluate(() =>
-      window.localStorage.getItem('playerdojo:sidebar-collapsed'),
+      localStorage.getItem('playerdojo:sidebar-collapsed'),
     ),
   ).toBe('false');
 });
@@ -136,6 +91,7 @@ test('mobile abre como drawer e fecha por Escape e backdrop', async ({
 
   await page.addInitScript(() => {
     window.localStorage.setItem('sw-help:sidebar-collapsed', 'true');
+    window.localStorage.setItem('playerdojo:sidebar-collapsed', 'false');
   });
   await page.goto('/pt');
   const sidebar = page.locator('[data-sidebar]');
@@ -148,12 +104,12 @@ test('mobile abre como drawer e fecha por Escape e backdrop', async ({
     await page.evaluate(() =>
       window.localStorage.getItem('playerdojo:sidebar-collapsed'),
     ),
-  ).toBe('true');
+  ).toBe('false');
   expect(
     await page.evaluate(() =>
       window.localStorage.getItem('sw-help:sidebar-collapsed'),
     ),
-  ).toBeNull();
+  ).toBe('true');
   await expect(page.locator('body')).not.toHaveClass(/mobile-nav-open/);
   const openButtonBox = await openButton.boundingBox();
   const mobileBrandBox = await mobileBrand.boundingBox();
@@ -177,4 +133,9 @@ test('mobile abre como drawer e fecha por Escape e backdrop', async ({
   await backdrop.click({ position: { x: 380, y: 100 } });
   await expect(sidebar).toHaveAttribute('aria-hidden', 'true');
   await expect(openButton).toBeFocused();
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem('playerdojo:sidebar-collapsed'),
+    ),
+  ).toBe('false');
 });

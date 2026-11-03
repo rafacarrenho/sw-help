@@ -27,7 +27,10 @@ test('busca combinada, URL, detalhe e retorno preservam a seleção', async ({
   if (await mobileClose.isVisible()) await mobileClose.click();
   await page.getByRole('searchbox').fill('MORRIS, trevor');
   await expect(page.locator('[data-defense-card]:visible')).toHaveCount(2);
-  await page.getByLabel('Torre 4★', { exact: true }).check();
+  await page
+    .locator('label.filter-chip')
+    .filter({ hasText: 'Torre 4★' })
+    .click();
   await expect(page.locator('[data-defense-card]:visible')).toHaveCount(2);
   await expect(page).toHaveURL(/tower=4star/);
   await page.getByRole('link', { name: /Morris.*Trevor.*Figaro/ }).click();
@@ -230,7 +233,9 @@ test('detalhes, recursos locais e layout funcionam sem erros', async ({
   expect(await allConfigurationsFit()).toBeTruthy();
   await expect(firstCounter.locator('.counter-scroll-hint')).toHaveCount(0);
   if (page.viewportSize()!.width > 760) {
-    await page.getByRole('button', { name: 'Recolher menu lateral' }).click();
+    await page.getByRole('button', { name: 'Expandir menu lateral' }).click();
+    expect(await allConfigurationsFit()).toBeTruthy();
+    await page.keyboard.press('Escape');
     await expect(page.locator('html')).toHaveClass(/nav-collapsed/);
     expect(await allConfigurationsFit()).toBeTruthy();
   }
