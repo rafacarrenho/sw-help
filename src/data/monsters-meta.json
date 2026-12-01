@@ -1,10 +1,10 @@
 {
   "source": "https://swarfarm.com/api/v2/monsters/",
   "skillSource": "https://swarfarm.com/api/v2/skills/",
-  "importedAt": "2026-10-20T12:12:48.577Z",
-  "count": 3099,
-  "skills": 4928,
-  "portraits": 2183,
+  "importedAt": "2026-12-01T16:44:39.605Z",
+  "count": 3142,
+  "skills": 4991,
+  "portraits": 2204,
   "missingPortraits": [
     "https://swarfarm.com/static/herders/images/monsters/unit_icon_0008_5_3.png",
     "https://swarfarm.com/static/herders/images/monsters/unit_icon_0196_2_4.png"

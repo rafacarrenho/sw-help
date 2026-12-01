@@ -23471,7 +23471,7 @@
   {
     "id": 646,
     "name": "Destruct Evil",
-    "description": "Attacks the enemy 4 times. Each hit has a 35% chance to remove 1 beneficial effect and decrease its Defense for 2 turns. Afterwards, increases the Attack Bar of all allies by 10%.",
+    "description": "Attacks the enemy 4 times. Each hit has a 35% chance to remove 1 beneficial effect and decrease its Defense for 2 turns. Afterwards, increases the Attack Bar of all allies by 20%.",
     "slot": 3,
     "cooltime": 4,
     "hits": 4,
@@ -23480,10 +23480,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +10%",
-      "Damage +10%",
-      "Effect Rate +10%",
+      "Damage +5%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -23511,7 +23511,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 10,
+        "quantity": 20,
         "note": "After attacking"
       }
     ],
@@ -23567,7 +23567,7 @@
   {
     "id": 648,
     "name": "Secretive Guard (Passive)",
-    "description": "If an ally receives an attack that kills them, that death will be prevented and 30% of your MAX HP will be transferred to that ally. This skill will not activate if your HP is below 30%. [Automatic Effect]",
+    "description": "When another ally takes fatal damage from an attack, prevents the death and transfers 20% of your MAX HP to that ally. This skill will not activate if your HP is at 20% or below. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 1,
@@ -23576,8 +23576,27 @@
     "random": false,
     "maxLevel": 1,
     "levelProgress": [],
-    "effects": [],
-    "multiplierFormula": "0.3*{MAX HP}",
+    "effects": [
+      {
+        "name": "HP reduction",
+        "description": "Target's HP is reduced by an amount",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 20,
+        "note": "When another ally takes fatal damage from an attack"
+      },
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 20,
+        "note": "When another ally takes fatal damage from an attack"
+      }
+    ],
+    "multiplierFormula": "0.2*{MAX HP}",
     "scalesWith": [
       "MAX HP"
     ],
@@ -28284,7 +28303,7 @@
   {
     "id": 759,
     "name": "Sinkhole",
-    "description": "Inflicts damage to all enemies with a hole that consumes souls and recovers the HP by 50% of the inflicted damage. Absorbs the enemy's Attack Bar by 25% with a 25% chance for each attack.",
+    "description": "Attacks all enemies 3 times with a hole that consumes souls and recovers your HP by 50% of the inflicted damage. Each hit absorbs their Attack Bar by 25% with a 35% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 3,
@@ -28293,9 +28312,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -28314,7 +28333,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 25,
-        "quantity": 15,
+        "quantity": 35,
         "note": ""
       }
     ],
@@ -28327,7 +28346,7 @@
   {
     "id": 760,
     "name": "Sinkhole",
-    "description": "Inflicts damage to all enemies with a hole that consumes souls and recovers the HP by 50% of the inflicted damage. Absorbs the enemy's Attack Bar by 25% with a 25% chance for each attack.",
+    "description": "Attacks all enemies 3 times with a hole that consumes souls and recovers your HP by 50% of the inflicted damage. Each hit absorbs their Attack Bar by 25% with a 35% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 3,
@@ -28336,9 +28355,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -28357,7 +28376,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 25,
-        "quantity": 15,
+        "quantity": 35,
         "note": ""
       }
     ],
@@ -28370,7 +28389,7 @@
   {
     "id": 761,
     "name": "Deadly Touch",
-    "description": "Attacks the enemy target 3 times to decrease the Defense for 2 turns with a 35% chance with each attack and exchanges the decrease attack speed effect with the stun effect for 1 turn.",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 35% chance. In addition, when attacking an enemy granted with Decrease Attack Speed, stuns for 1 turn.",
     "slot": 2,
     "cooltime": 4,
     "hits": 3,
@@ -28379,10 +28398,10 @@
     "random": true,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
-      "Cooltime Turn -1",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Cooltime Turn -1\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -28400,9 +28419,9 @@
         "description": "The target will be stunned and won't be able to attack.",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 0,
+        "chance": 100,
         "quantity": 1,
-        "note": "If target has Decrease SPD"
+        "note": "when attacking an enemy granted with Decrease Attack Speed"
       }
     ],
     "multiplierFormula": "2.7*{ATK}",
@@ -28414,7 +28433,7 @@
   {
     "id": 762,
     "name": "Deadly Touch",
-    "description": "Attacks the enemy target 3 times to decrease the Defense for 2 turns with a 35% chance with each attack and exchanges the decrease attack speed effect with the stun effect for 1 turn.",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 35% chance. In addition, when attacking an enemy granted with Decrease Attack Speed, stuns for 1 turn.",
     "slot": 2,
     "cooltime": 4,
     "hits": 3,
@@ -28423,10 +28442,10 @@
     "random": true,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
-      "Cooltime Turn -1",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Cooltime Turn -1\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -28444,9 +28463,9 @@
         "description": "The target will be stunned and won't be able to attack.",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 0,
+        "chance": 100,
         "quantity": 1,
-        "note": "If target has Decrease SPD"
+        "note": "when attacking an enemy granted with Decrease Attack Speed"
       }
     ],
     "multiplierFormula": "2.7*{ATK}",
@@ -28458,7 +28477,7 @@
   {
     "id": 763,
     "name": "Deadly Touch",
-    "description": "Attacks the enemy target 3 times to decrease the Defense for 2 turns with a 35% chance with each attack and exchanges the decrease attack speed effect with the freezing effect for 1 turn.",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 35% chance. In addition, when attacking an enemy granted with Decrease Attack Speed, freezes for 1 turn.",
     "slot": 2,
     "cooltime": 4,
     "hits": 3,
@@ -28467,10 +28486,10 @@
     "random": true,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
-      "Cooltime Turn -1",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Cooltime Turn -1\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -28488,9 +28507,9 @@
         "description": "The target will be frozen and won't be able to attack.",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 0,
+        "chance": 100,
         "quantity": 1,
-        "note": "If target has Decrease SPD"
+        "note": "when attacking an enemy granted with Decrease Attack Speed"
       }
     ],
     "multiplierFormula": "2.7*{ATK}",
@@ -28547,7 +28566,7 @@
   {
     "id": 765,
     "name": "End of Evolution (Passive)",
-    "description": "Gains immunity against inability effects and decreases the chances of being attacked with a Critical Hit by 30%. In addition, increases your Attack Bar by 25% whenever you get attacked by non critical hits from the enemy. [Automatic Effect]",
+    "description": "Gains immunity against inability effects and decreases the chance of receiving a Critical Hit by 30%. In addition, increases your Attack Bar by 35% whenever hit by a non-Critical Hit. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 0,
@@ -28572,7 +28591,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 25,
+        "quantity": 35,
         "note": "If not attacked by critical hit."
       },
       {
@@ -32326,18 +32345,18 @@
   {
     "id": 859,
     "name": "Wheel of Fire",
-    "description": "Attacks all enemies 3 times with a spinning circle of fire, with each strike having a 30% chance to remove one beneficial effect and stun the enemy for 1 turn. Increases your Attack Speed for 2 turns after the attack when used with full HP.",
+    "description": "Attacks all enemies 4 times with a spinning circle of fire. Each hit removes 1 beneficial effect with a 30% chance and stuns for 1 turn with a 30% chance. Increases your Attack Speed for 2 turns after the attack when used with full HP.",
     "slot": 3,
     "cooltime": 5,
-    "hits": 3,
+    "hits": 4,
     "passive": false,
     "aoe": true,
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Effect Rate +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -32369,10 +32388,8 @@
         "note": "If used at full HP"
       }
     ],
-    "multiplierFormula": "1.4*{ATK}",
-    "scalesWith": [
-      "ATK"
-    ],
+    "multiplierFormula": "ATK5",
+    "scalesWith": [],
     "source": "https://swarfarm.com/api/v2/skills/859/"
   },
   {
@@ -43668,18 +43685,18 @@
   {
     "id": 1137,
     "name": "Alter Ego Attack",
-    "description": "Summons an alter ego that attacks the enemy target 6 times to remove 1 beneficial effect granted on the enemy each and stuns the enemy for 1 turn with a 25% chance. Grants Immunity and Invincibility on yourself for 2 turns.",
+    "description": "Summons an alter ego to attack the enemy 5 times. Each hit removes 1 beneficial effect granted on the enemy and stuns for 1 turn with a 25% chance. Afterwards, grants Immunity and Invincible on yourself for 2 turns.",
     "slot": 3,
     "cooltime": 4,
-    "hits": 6,
+    "hits": 5,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -44527,7 +44544,7 @@
   {
     "id": 1155,
     "name": "Dark Guardian Angel",
-    "description": "Increases the Attack Power of all allies for 3 turns. Attacks all enemies 4 times and disturbs the HP recovery for 3 turns with a 30% chance each.",
+    "description": "Increases the Attack Power of all allies for 3 turns, and then attacks all enemies 4 times. Each hit disturbs HP recovery for 3 turns with a 30% chance and leaves a Branding effect for 2 turns with a 30% chance.",
     "slot": 3,
     "cooltime": 5,
     "hits": 4,
@@ -44536,9 +44553,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Effect Rate +5%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Effect Rate +5%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -44559,9 +44576,18 @@
         "chance": 100,
         "quantity": 3,
         "note": ""
+      },
+      {
+        "name": "Brand",
+        "description": "The target will receive 25% increased damage.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 2,
+        "note": ""
       }
     ],
-    "multiplierFormula": "1.2*{ATK}",
+    "multiplierFormula": "1.3*{ATK}",
     "scalesWith": [
       "ATK"
     ],
@@ -48108,7 +48134,7 @@
   {
     "id": 1243,
     "name": "Warrior's Return",
-    "description": "Revives the dead ally with 30% HP and increases the revived ally's Attack Power for 1 turn. In addition, if [Warrior's Return] skill is available to be used, the skill will be activated instantly when another ally takes damage that causes death. The MAX skill cooldown is increased by 2 turns each, up to 2 times, whenever you revive an ally with this skill.",
+    "description": "Revives a dead ally with 30% HP and increases its Attack Power for 1 turn. In addition, if [Warrior's Return] is not on cooldown when another ally takes fatal damage, the skill will be activated instantly. The MAX skill cooldown is increased by 2 turns, up to 2 times, whenever you revive an ally with this skill.",
     "slot": 3,
     "cooltime": 4,
     "hits": 1,
@@ -56573,7 +56599,7 @@
   {
     "id": 1451,
     "name": "Light of Judgement",
-    "description": "Calls upon the power of light to inflict damage ignoring enemy's defense. Gains 1 turn of invincibility if the enemy dies.",
+    "description": "Calls upon the power of light to inflict damage ignoring the enemy's Defense, and then grants Invincible on yourself for 1 turn.",
     "slot": 3,
     "cooltime": 5,
     "hits": 1,
@@ -56582,9 +56608,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -56602,9 +56628,9 @@
         "description": "The target will be invincible and receive no damage.",
         "isBuff": true,
         "type": "Buff",
-        "chance": 0,
+        "chance": 100,
         "quantity": 1,
-        "note": ""
+        "note": "After using the skill"
       }
     ],
     "multiplierFormula": "3.8*{ATK}",
@@ -57193,7 +57219,7 @@
   {
     "id": 1467,
     "name": "Almighty Strength (Passive)",
-    "description": "Decreases the incoming damage by 30% and increases the damage dealt by 50% if the enemy's Attack Power is lower than yours. Removes the inability effect on yourself and another ally whenever you fall under an inability effect, and instantly uses [Calm Mind]. [Automatic Effect]",
+    "description": "Decreases the incoming damage by 40% and increases the damage dealt by 50% if the enemy's Attack Power is lower than yours. Removes the inability effect on yourself and another ally when you fall under an inability effect, and instantly uses [Calm Mind]. [Automatic Effect]",
     "slot": 3,
     "cooltime": 6,
     "hits": 0,
@@ -57202,8 +57228,8 @@
     "random": false,
     "maxLevel": 4,
     "levelProgress": [
-      "Cooltime Turn -1",
-      "Cooltime Turn -1",
+      "Cooltime Turn -1\r",
+      "Cooltime Turn -1\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -57213,7 +57239,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 30,
+        "quantity": 40,
         "note": ""
       },
       {
@@ -72241,7 +72267,7 @@
   {
     "id": 2035,
     "name": "Spirit of Beast (Passive)",
-    "description": "Increases your MAX HP by 30% and recovers the HP of all allies by 10% in each turn. [Automatic Effect]",
+    "description": "Increases your MAX HP by 100%. In addition, recovers the HP of all allies by 15% at the start of your turn. [Automatic Effect]",
     "slot": 4,
     "cooltime": null,
     "hits": 0,
@@ -72256,8 +72282,8 @@
         "description": "MAX HP increases by given amount under certain conditions",
         "isBuff": true,
         "type": "Neutral",
-        "chance": 0,
-        "quantity": 0,
+        "chance": 100,
+        "quantity": 100,
         "note": "Only once, in Beast Form"
       },
       {
@@ -72266,8 +72292,8 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 10,
-        "note": ""
+        "quantity": 15,
+        "note": "At the start of your turn"
       }
     ],
     "multiplierFormula": "",
@@ -77645,7 +77671,7 @@
   {
     "id": 2188,
     "name": "Spirit's Will (Passive)",
-    "description": "Counterattacks with a 50% chance when you receive damage, and revives with half of HP at the last dying breath using the power of unbreakable will. [Automatic Effect]",
+    "description": "Counterattacks with a 50% chance when you receive damage, and revives with 70% HP at the last dying breath using the power of unbreakable will. [Automatic Effect]",
     "slot": 3,
     "cooltime": 6,
     "hits": 0,
@@ -77670,7 +77696,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 50,
+        "quantity": 70,
         "note": ""
       }
     ],
@@ -78208,7 +78234,7 @@
   {
     "id": 2203,
     "name": "Spirit's Will (Passive)",
-    "description": "Counterattacks with a 50% chance when you receive damage, and revives with half of HP at the last dying breath using the power of unbreakable will. [Automatic Effect]",
+    "description": "Counterattacks with a 50% chance when you receive damage, and revives with 70% HP at the last dying breath using the power of unbreakable will. [Automatic Effect]",
     "slot": 3,
     "cooltime": 6,
     "hits": 1,
@@ -78233,7 +78259,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 50,
+        "quantity": 70,
         "note": ""
       }
     ],
@@ -84091,7 +84117,7 @@
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 0,
+        "quantity": 1,
         "note": ""
       },
       {
@@ -84136,7 +84162,7 @@
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 0,
+        "quantity": 1,
         "note": ""
       },
       {
@@ -85396,7 +85422,7 @@
   {
     "id": 2642,
     "name": "Predicted Future",
-    "description": "Attacks all enemies to remove all beneficial effects granted on them with a 90% chance. Inflicts Continuous Damage equal to the number of beneficial effects removed for 2 turns. In addition, decreases the Attack Speed of all enemies for 2 turns with a 75% chance.",
+    "description": "Attacks all enemies to remove all beneficial effects granted on them with a 90% chance. Inflicts Continuous Damage equal to the number of beneficial effects removed for 2 turns. In addition, decreases the Attack Speed of all enemies for 1 turn with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -85405,10 +85431,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +10%",
-      "Damage +10%",
-      "Effect Rate +10%",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -85436,7 +85462,7 @@
         "isBuff": false,
         "type": "Debuff",
         "chance": 75,
-        "quantity": 2,
+        "quantity": 1,
         "note": ""
       }
     ],
@@ -85449,7 +85475,7 @@
   {
     "id": 2643,
     "name": "Dragon's Might",
-    "description": "Attacks the enemy, inflicting Continuous Damage for 2 turns if the attack lands as a critical hit. Also recovers HP by 50% of the inflicted damage.",
+    "description": "Attacks the enemy to inflict damage that ignores all beneficial effects that reduce damage taken. Inflicts Continuous Damage for 2 turns if you land a Critical Hit.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -85458,9 +85484,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +10%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +10%\r",
       "Damage +10%"
     ],
     "effects": [
@@ -85474,12 +85500,12 @@
         "note": ""
       },
       {
-        "name": "Self-Heal",
-        "description": "Heal that affects only the monster who cast the skill",
-        "isBuff": true,
+        "name": "Ignore Damage Reduction",
+        "description": "Ignores damage reduction effects",
+        "isBuff": false,
         "type": "Neutral",
-        "chance": 0,
-        "quantity": 50,
+        "chance": 100,
+        "quantity": 100,
         "note": ""
       }
     ],
@@ -89788,7 +89814,7 @@
   {
     "id": 2769,
     "name": "Yoga Fire",
-    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -89797,10 +89823,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -89809,7 +89835,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -89820,6 +89846,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -89832,7 +89867,7 @@
   {
     "id": 2770,
     "name": "Yoga Fire",
-    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -89841,10 +89876,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -89853,7 +89888,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -89864,6 +89899,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -89876,7 +89920,7 @@
   {
     "id": 2771,
     "name": "Yoga Fire",
-    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Spits fire from your mouth to attack the enemy. Removes all beneficial effects granted on the target with a 75% chance and inflicts 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -89885,10 +89929,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -89906,7 +89950,16 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
         "quantity": 2,
         "note": ""
       }
@@ -90085,7 +90138,7 @@
   {
     "id": 2776,
     "name": "Yoga Flame",
-    "description": "Attacks all enemies 3 times with powerful flames, each attack having a 50% chance to block beneficial effects to be granted on them for 2 turns. Also, destroys the enemy's MAX HP by 50% of the damage dealt.",
+    "description": "Attacks all enemies 3 times with powerful flames. Each hit blocks them from receiving beneficial effects for 2 turns with a 50% chance and blocks them from removing harmful effects for 1 turn with a 50% chance. In addition, destroys the enemy's MAX HP by 50% of the damage dealt.",
     "slot": 3,
     "cooltime": 5,
     "hits": 3,
@@ -90094,8 +90147,8 @@
     "random": false,
     "maxLevel": 4,
     "levelProgress": [
-      "Effect Rate +10%",
-      "Damage +15%",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -90115,6 +90168,15 @@
         "type": "Neutral",
         "chance": 100,
         "quantity": 50,
+        "note": ""
+      },
+      {
+        "name": "Harmful Effect Removal Blocked",
+        "description": "Harmful effects cannot be removed while this effect is on. This effect will be removed first when a harmful effect removal skill is used, and other harmful effects can be removed afterwards. Does not apply to bosses.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 1,
         "note": ""
       }
     ],
@@ -92433,7 +92495,7 @@
   {
     "id": 2837,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -92442,10 +92504,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -92454,7 +92516,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -92465,6 +92527,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -92477,7 +92548,7 @@
   {
     "id": 2838,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -92486,10 +92557,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -92498,7 +92569,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -92509,6 +92580,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -92521,7 +92601,7 @@
   {
     "id": 2839,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -92530,10 +92610,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -92542,7 +92622,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -92553,6 +92633,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -92730,7 +92819,7 @@
   {
     "id": 2844,
     "name": "Ruthless Bombing",
-    "description": "Attacks all enemies 3 times, each attack having a 50% chance to block beneficial effects to be granted on them for 2 turns. Also, destroys the enemy's MAX HP by 50% of the damage dealt.",
+    "description": "Attacks all enemies 3 times. Each hit blocks them from receiving beneficial effects for 2 turns with a 50% chance and blocks them from removing harmful effects for 1 turn with a 50% chance. In addition, destroys the enemy's MAX HP by 50% of the damage dealt.",
     "slot": 3,
     "cooltime": 5,
     "hits": 3,
@@ -92739,8 +92828,8 @@
     "random": false,
     "maxLevel": 4,
     "levelProgress": [
-      "Effect Rate +10%",
-      "Damage +15%",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -92760,6 +92849,15 @@
         "type": "Debuff",
         "chance": 50,
         "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Harmful Effect Removal Blocked",
+        "description": "Harmful effects cannot be removed while this effect is on. This effect will be removed first when a harmful effect removal skill is used, and other harmful effects can be removed afterwards. Does not apply to bosses.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 1,
         "note": ""
       }
     ],
@@ -93014,7 +93112,7 @@
   {
     "id": 2852,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -93023,10 +93121,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -93035,7 +93133,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -93046,6 +93144,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -93058,7 +93165,7 @@
   {
     "id": 2853,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -93067,10 +93174,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -93079,7 +93186,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -93090,6 +93197,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -93102,7 +93218,7 @@
   {
     "id": 2854,
     "name": "Poison Shot Fire",
-    "description": "Attacks the enemy and removes all beneficial effects granted on the target with a 75% chance and inflicts Continuous Damage for 2 turns with a 75% chance.",
+    "description": "Attacks the enemy to remove all beneficial effects granted on the target with a 75% chance and inflict 2 Continuous Damage for 2 turns with a 75% chance.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -93111,10 +93227,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +10%",
-      "Effect Rate +10%",
-      "Damage +15%",
-      "Effect Rate +15%",
+      "Damage +10%\r",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -93123,7 +93239,7 @@
         "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
         "isBuff": false,
         "type": "Debuff",
-        "chance": 50,
+        "chance": 75,
         "quantity": 2,
         "note": ""
       },
@@ -93134,6 +93250,15 @@
         "type": "Neutral",
         "chance": 75,
         "quantity": 0,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 75,
+        "quantity": 2,
         "note": ""
       }
     ],
@@ -93311,7 +93436,7 @@
   {
     "id": 2859,
     "name": "Ruthless Bombing",
-    "description": "Attacks all enemies 3 times, each attack having a 50% chance to block beneficial effects to be granted on them for 2 turns. Also, destroys the enemy's MAX HP by 50% of the damage dealt.",
+    "description": "Attacks all enemies 3 times. Each hit blocks them from receiving beneficial effects for 2 turns with a 50% chance and blocks them from removing harmful effects for 1 turn with a 50% chance. In addition, destroys the enemy's MAX HP by 50% of the damage dealt.",
     "slot": 3,
     "cooltime": 5,
     "hits": 3,
@@ -93320,8 +93445,8 @@
     "random": false,
     "maxLevel": 4,
     "levelProgress": [
-      "Effect Rate +10%",
-      "Damage +15%",
+      "Effect Rate +10%\r",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -93341,6 +93466,15 @@
         "type": "Debuff",
         "chance": 50,
         "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Harmful Effect Removal Blocked",
+        "description": "Harmful effects cannot be removed while this effect is on. This effect will be removed first when a harmful effect removal skill is used, and other harmful effects can be removed afterwards. Does not apply to bosses.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 1,
         "note": ""
       }
     ],
@@ -101375,7 +101509,7 @@
   {
     "id": 3159,
     "name": "Mega Impulse Gun",
-    "description": "Attacks the enemy to increase the target's skill cooldown time by 2 turns and decreases the Attack Bar by 90%. In addition, increases your Attack Bar in proportion to the reduced Attack Bar and decreases your skill cooldown time by 2 turns if you successfully increased the skill cooldown time.",
+    "description": "Attacks the enemy to increase its skill cooldown by 2 turns and decreases its Attack Bar by 80%. In addition, increases your Attack Bar by the amount decreased and decreases your skill cooldown by 2 turns if you successfully increased the skill cooldown.",
     "slot": 3,
     "cooltime": 6,
     "hits": 1,
@@ -101384,7 +101518,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -101403,7 +101537,7 @@
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 90,
+        "quantity": 80,
         "note": ""
       },
       {
@@ -104540,7 +104674,7 @@
   {
     "id": 3244,
     "name": "Improvisation (Passive)",
-    "description": "Attacks additionally, dealing damage equal to 100% of your Attack Power when attacking an enemy on your turn. This attack increases the damage by 100% if your HP exceeds 50% and recovers the HP by the damage dealt if it's 50% or below. [Automatic Effect]",
+    "description": "When you attack the enemy on your turn, performs an additional attack to deal damage equal to 100% of your Attack Power. The damage of this attack is increased by 120% if your HP is above 50%. Otherwise, recovers your HP by the damage dealt. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 0,
@@ -104549,7 +104683,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +5%",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -104568,8 +104702,8 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 0,
-        "quantity": 100,
-        "note": "If HP exceeds 50%"
+        "quantity": 120,
+        "note": "If HP is above 50%"
       },
       {
         "name": "Self-Heal",
@@ -104581,7 +104715,7 @@
         "note": "If HP is below 50%"
       }
     ],
-    "multiplierFormula": "2.0*{ATK} (Fixed)",
+    "multiplierFormula": "2.2*{ATK} (Fixed)",
     "scalesWith": [
       "ATK"
     ],
@@ -107218,9 +107352,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -107239,6 +107373,15 @@
         "isBuff": true,
         "type": "Buff",
         "chance": 0,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Shadow's Protection",
+        "description": "Shadow's Protection nullifies an enemy attack when you are hit, then gets removed. While under protection, you cannot perform a joint attack. On your next turn, using a skill will perform an additional pre-attack on the target before the main attack to leave a Branding effect for 2 turns.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
         "quantity": 1,
         "note": ""
       }
@@ -107261,9 +107404,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -107282,6 +107425,15 @@
         "isBuff": true,
         "type": "Buff",
         "chance": 0,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Shadow's Protection",
+        "description": "Shadow's Protection nullifies an enemy attack when you are hit, then gets removed. While under protection, you cannot perform a joint attack. On your next turn, using a skill will perform an additional pre-attack on the target before the main attack to leave a Branding effect for 2 turns.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
         "quantity": 1,
         "note": ""
       }
@@ -107386,9 +107538,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +10%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -107407,6 +107559,15 @@
         "isBuff": true,
         "type": "Buff",
         "chance": 0,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Shadow's Protection",
+        "description": "Shadow's Protection nullifies an enemy attack when you are hit, then gets removed. While under protection, you cannot perform a joint attack. On your next turn, using a skill will perform an additional pre-attack on the target before the main attack to leave a Branding effect for 2 turns.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
         "quantity": 1,
         "note": ""
       }
@@ -107515,7 +107676,7 @@
   {
     "id": 3338,
     "name": "Frantic Chaos",
-    "description": "Removes all beneficial effects on all enemies (boss excluded) and grants 1 to 3 random effects for 2 turns among Decrease Defense, Decrease Attack Speed, and Increase Glancing Hit Chance. Afterwards, guaranteed to exchange their Attack Bar status with each other at random.",
+    "description": "Removes all beneficial effects on all enemies (boss excluded) and grants them 2 to 3 random effects for 2 turns among Decrease Defense, Decrease Attack Speed, and Increase Glancing Hit Chance. Afterwards, guarantees that their Attack Bar statuses are exchanged with each other at random.",
     "slot": 3,
     "cooltime": 6,
     "hits": 0,
@@ -107572,7 +107733,7 @@
   {
     "id": 3339,
     "name": "Infinity Shadow (Passive)",
-    "description": "Ignores Defense when attacking a target tied by the shadow, and decreases the damage taken from the tied target by 30%. Steals 1 beneficial effect whenever you attack the enemy. [Automatic Effect]",
+    "description": "When attacking a target tied by the shadow, ignores its Defense and attacks with a 50% Critical Rate bonus. Steals 1 beneficial effect when you attack the enemy. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 1,
@@ -107592,12 +107753,12 @@
         "note": ""
       },
       {
-        "name": "Decrease Damage",
-        "description": "Decreases damage received by a certain amount",
+        "name": "Increase Attack Critical Chance",
+        "description": "Attack has increased Critical Chance",
         "isBuff": true,
         "type": "Neutral",
-        "chance": 0,
-        "quantity": 30,
+        "chance": 10,
+        "quantity": 50,
         "note": ""
       },
       {
@@ -108906,7 +109067,7 @@
   {
     "id": 3377,
     "name": "EMP Shock",
-    "description": "Attacks all enemies to remove one beneficial effect and increases the enemy target's skill cooldown by 2 turns each, and other enemies' skill cooldown by 1 turn each.",
+    "description": "Attacks all enemies to remove 1 beneficial effect. Afterwards, sets the enemy target's skills on MAX cooldown and increases the skill cooldown of other enemies by 1 turn.",
     "slot": 3,
     "cooltime": 5,
     "hits": 1,
@@ -108915,7 +109076,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -108934,7 +109095,7 @@
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 1,
+        "quantity": 5,
         "note": ""
       },
       {
@@ -108942,7 +109103,7 @@
         "description": "Puts the target's skill on cool down.",
         "isBuff": false,
         "type": "Neutral",
-        "chance": 0,
+        "chance": 100,
         "quantity": 1,
         "note": ""
       }
@@ -116690,7 +116851,7 @@
   {
     "id": 3608,
     "name": "Vision of Athena",
-    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Increases your Attack Bar by 100% after using the skill.",
+    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Guarantees that the enemy target's Defense is decreased for 2 turns. Afterwards, increases your Attack Bar by 100%.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -116699,7 +116860,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Effect Rate +20%",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -116720,6 +116881,15 @@
         "chance": 0,
         "quantity": 100,
         "note": ""
+      },
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Guaranteed on enemy target"
       }
     ],
     "multiplierFormula": "",
@@ -116777,7 +116947,7 @@
   {
     "id": 3611,
     "name": "Vision of Athena",
-    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Increases your Attack Bar by 100% after using the skill.",
+    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Guarantees that the enemy target's Defense is decreased for 2 turns. Afterwards, increases your Attack Bar by 100%.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -116786,7 +116956,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Effect Rate +20%",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -116807,6 +116977,15 @@
         "chance": 0,
         "quantity": 100,
         "note": ""
+      },
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Guaranteed on enemy target"
       }
     ],
     "multiplierFormula": "",
@@ -119919,7 +120098,7 @@
   {
     "id": 3713,
     "name": "Hunt Preparation",
-    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Increases your Attack Bar by 100% after using the skill.",
+    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Guarantees that the enemy target's Defense is decreased for 2 turns. Afterwards, increases your Attack Bar by 100%.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -119928,7 +120107,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Effect Rate +20%",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -119949,6 +120128,15 @@
         "chance": 0,
         "quantity": 100,
         "note": ""
+      },
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Guaranteed on enemy target"
       }
     ],
     "multiplierFormula": "",
@@ -120062,7 +120250,7 @@
   {
     "id": 3716,
     "name": "Hunt Preparation",
-    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Increases your Attack Bar by 100% after using the skill.",
+    "description": "Decreases the Defense of all enemies for 2 turns with a 60% chance. Guarantees that the enemy target's Defense is decreased for 2 turns. Afterwards, increases your Attack Bar by 100%.",
     "slot": 2,
     "cooltime": 4,
     "hits": 1,
@@ -120071,7 +120259,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Effect Rate +20%",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -120092,6 +120280,15 @@
         "chance": 0,
         "quantity": 100,
         "note": ""
+      },
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Guaranteed on enemy target"
       }
     ],
     "multiplierFormula": "",
@@ -122289,7 +122486,7 @@
   {
     "id": 3772,
     "name": "The Dark Thunderer",
-    "description": "Falls under the Thunderer state that enhances your skills for 3 turns and instantly gains another turn. While under the Thunderer state, your MAX HP increases by 30%. Once the Thunderer state ends, you become stunned for 1 turn. In addition, decreases the skill cooldown of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state.",
+    "description": "Falls under the Thunderer state that enhances your skills for 3 turns and instantly gains another turn. While under the Thunderer state, your MAX HP increases by 100%. Once the Thunderer state ends, you become stunned for 1 turn. In addition, decreases the skill cooldown of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state.",
     "slot": 4,
     "cooltime": 5,
     "hits": 0,
@@ -122300,7 +122497,44 @@
     "levelProgress": [
       "Cooltime Turn -1"
     ],
-    "effects": [],
+    "effects": [
+      {
+        "name": "Additional Turn",
+        "description": "Gain another turn immediately",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "Once the Thunderer state ends"
+      },
+      {
+        "name": "Reduce Cooltime",
+        "description": "Reduces cool down counter of skills by 1 or more",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state"
+      },
+      {
+        "name": "Accumulate MAX HP",
+        "description": "MAX HP increases by given amount under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "Once, while in Thunderer state."
+      }
+    ],
     "multiplierFormula": "",
     "scalesWith": [],
     "source": "https://swarfarm.com/api/v2/skills/3772/"
@@ -123075,7 +123309,7 @@
   {
     "id": 3792,
     "name": "The Dark Thunderer",
-    "description": "Falls under the Thunderer state that enhances your skills for 3 turns and instantly gains another turn. While under the Thunderer state, your MAX HP increases by 30%. Once the Thunderer state ends, you become stunned for 1 turn. In addition, decreases the skill cooldown of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state.",
+    "description": "Falls under the Thunderer state that enhances your skills for 3 turns and instantly gains another turn. While under the Thunderer state, your MAX HP increases by 100%. Once the Thunderer state ends, you become stunned for 1 turn. In addition, decreases the skill cooldown of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state.",
     "slot": 4,
     "cooltime": 5,
     "hits": 0,
@@ -123086,7 +123320,44 @@
     "levelProgress": [
       "Cooltime Turn -1"
     ],
-    "effects": [],
+    "effects": [
+      {
+        "name": "Additional Turn",
+        "description": "Gain another turn immediately",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "Once the Thunderer state ends"
+      },
+      {
+        "name": "Reduce Cooltime",
+        "description": "Reduces cool down counter of skills by 1 or more",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 2,
+        "note": "Of [The Dark Thunderer] by 2 turns each when you are not under the Thunderer state"
+      },
+      {
+        "name": "Accumulate MAX HP",
+        "description": "MAX HP increases by given amount under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "Once, while in Thunderer state."
+      }
+    ],
     "multiplierFormula": "",
     "scalesWith": [],
     "source": "https://swarfarm.com/api/v2/skills/3792/"
@@ -145815,7 +146086,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -145842,7 +146113,7 @@
         "description": "Attack will always land as a Critical Hit",
         "isBuff": true,
         "type": "Neutral",
-        "chance": 0,
+        "chance": 100,
         "quantity": 0,
         "note": ""
       }
@@ -145904,13 +146175,13 @@
     "description": "Increases your Attack Power and grants Endure effect on yourself for 1 turn, and attacks the enemy target 4 times with attacks that always land as a Critical Hit. In addition, decreases your skill cooldown by 1 turn each if each hit's damage is 10% or more of the enemy's MAX HP.",
     "slot": 3,
     "cooltime": 5,
-    "hits": 1,
+    "hits": 4,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -145937,8 +146208,8 @@
         "description": "Attack will always land as a Critical Hit",
         "isBuff": true,
         "type": "Neutral",
-        "chance": null,
-        "quantity": 0,
+        "chance": 100,
+        "quantity": null,
         "note": ""
       },
       {
@@ -147404,7 +147675,7 @@
   {
     "id": 4564,
     "name": "Arsenal of Sacrifice",
-    "description": "Distributes damage to all enemies according to your MAX HP in proportion to the ratio of {nec_stack} gathered in your Arsenal. Consumes all Sacrifice when using this skill while the Arsenal is full.",
+    "description": "Distributes damage equal to 90% of your MAX HP to all enemies in proportion to the ratio of {nec_stack} gathered in your Arsenal. Consumes all Sacrifice when using this skill while the Arsenal is full.",
     "slot": 2,
     "cooltime": 6,
     "hits": 1,
@@ -147592,7 +147863,7 @@
   {
     "id": 4568,
     "name": "Arsenal of Sacrifice",
-    "description": "Distributes damage to all enemies according to your MAX HP in proportion to the ratio of {nec_stack} gathered in your Arsenal. Consumes all Sacrifice when using this skill while the Arsenal is full.",
+    "description": "Distributes damage equal to 90% of your MAX HP to all enemies in proportion to the ratio of {nec_stack} gathered in your Arsenal. Consumes all Sacrifice when using this skill while the Arsenal is full.",
     "slot": 2,
     "cooltime": 6,
     "hits": 1,
@@ -150113,19 +150384,19 @@
   {
     "id": 4632,
     "name": "Pierce",
-    "description": "Attacks the enemy to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
+    "description": "Attacks the enemy 2 times to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
     "slot": 2,
     "cooltime": 4,
-    "hits": 1,
+    "hits": 2,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -150148,7 +150419,7 @@
         "note": ""
       }
     ],
-    "multiplierFormula": "6.1*{ATK}",
+    "multiplierFormula": "3.05*{ATK}",
     "scalesWith": [
       "ATK"
     ],
@@ -150247,19 +150518,19 @@
   {
     "id": 4635,
     "name": "Pierce",
-    "description": "Attacks the enemy to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
+    "description": "Attacks the enemy 2 times to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
     "slot": 2,
     "cooltime": 4,
-    "hits": 1,
+    "hits": 2,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -150282,7 +150553,7 @@
         "note": ""
       }
     ],
-    "multiplierFormula": "6.1*{ATK}",
+    "multiplierFormula": "3.05*{ATK}",
     "scalesWith": [
       "ATK"
     ],
@@ -153696,19 +153967,19 @@
   {
     "id": 4716,
     "name": "Blade Drive",
-    "description": "Attacks the enemy to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
+    "description": "Attacks the enemy 2 times to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
     "slot": 2,
     "cooltime": 4,
-    "hits": 1,
+    "hits": 2,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -153731,7 +154002,7 @@
         "note": ""
       }
     ],
-    "multiplierFormula": "6.1*{ATK}",
+    "multiplierFormula": "3.05*{ATK}",
     "scalesWith": [
       "ATK"
     ],
@@ -153830,19 +154101,19 @@
   {
     "id": 4719,
     "name": "Blade Drive",
-    "description": "Attacks the enemy to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
+    "description": "Attacks the enemy 2 times to decrease its Defense for 2 turns with an 80% chance. This attack won't land as a Glancing Hit.",
     "slot": 2,
     "cooltime": 4,
-    "hits": 1,
+    "hits": 2,
     "passive": false,
     "aoe": false,
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +15%",
-      "Effect Rate +20%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%\r",
+      "Effect Rate +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -153865,7 +154136,7 @@
         "note": ""
       }
     ],
-    "multiplierFormula": "6.1*{ATK}",
+    "multiplierFormula": "3.05*{ATK}",
     "scalesWith": [
       "ATK"
     ],
@@ -156189,7 +156460,7 @@
   {
     "id": 4774,
     "name": "Dynamite Heel",
-    "description": "Increases your Attack Speed for 3 turns and attacks the enemy to set its Attack Bar to 0. At this time, increases your Attack Bar by the Attack Bar you decreased. This effect ignores immunity.",
+    "description": "Increases your Attack Speed for 2 turns and attacks the enemy to set its Attack Bar to 0. At this time, increases your Attack Bar by the amount you decreased. This effect ignores immunity.",
     "slot": 3,
     "cooltime": 4,
     "hits": 1,
@@ -156198,7 +156469,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -156208,7 +156479,7 @@
         "isBuff": true,
         "type": "Buff",
         "chance": 100,
-        "quantity": 3,
+        "quantity": 2,
         "note": ""
       },
       {
@@ -156284,7 +156555,7 @@
   {
     "id": 4776,
     "name": "Sky Burial",
-    "description": "Attacks all enemies 6 times. The last hit grants Silence for 1 turn. This attack cannot be counterattacked, and all Attack Bar increasing effects of the enemies (boss excluded) are not activated.",
+    "description": "Attacks all enemies 6 times to remove 1 beneficial effect with a 20% chance on each hit. This attack cannot be counterattacked, and all Attack Bar increasing effects of the enemies (boss excluded) are not activated.",
     "slot": 3,
     "cooltime": 5,
     "hits": 6,
@@ -156293,7 +156564,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +10%",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -156316,13 +156587,13 @@
         "note": ""
       },
       {
-        "name": "Silence",
-        "description": "Skills with cooldowns will be locked. (Passive skills not included)",
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
         "isBuff": false,
-        "type": "Debuff",
-        "chance": 100,
+        "type": "Neutral",
+        "chance": 20,
         "quantity": 1,
-        "note": "6th hit"
+        "note": ""
       }
     ],
     "multiplierFormula": "0.9*{ATK}",
@@ -161330,7 +161601,7 @@
   {
     "id": 4951,
     "name": "Spinning Roundhouse Kick",
-    "description": "Increases your Attack Speed for 3 turns and attacks the enemy to set its Attack Bar to 0. At this time, increases your Attack Bar by the Attack Bar you decreased. This effect ignores immunity.",
+    "description": "Increases your Attack Speed for 2 turns and attacks the enemy to set its Attack Bar to 0. At this time, increases your Attack Bar by the amount you decreased. This effect ignores immunity.",
     "slot": 3,
     "cooltime": 4,
     "hits": 1,
@@ -161339,7 +161610,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%",
+      "Damage +20%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -161349,7 +161620,7 @@
         "isBuff": true,
         "type": "Buff",
         "chance": 100,
-        "quantity": 3,
+        "quantity": 2,
         "note": ""
       },
       {
@@ -161425,7 +161696,7 @@
   {
     "id": 4953,
     "name": "Typhoon Kick Combo",
-    "description": "Attacks all enemies 6 times. The last hit grants Silence for 1 turn. This attack cannot be counterattacked, and all Attack Bar increasing effects of the enemies (boss excluded) are not activated.",
+    "description": "Attacks all enemies 6 times to remove 1 beneficial effect with a 20% chance on each hit. This attack cannot be counterattacked, and all Attack Bar increasing effects of the enemies (boss excluded) are not activated.",
     "slot": 3,
     "cooltime": 5,
     "hits": 6,
@@ -161434,7 +161705,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +10%",
+      "Damage +10%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -161457,13 +161728,13 @@
         "note": ""
       },
       {
-        "name": "Silence",
-        "description": "Skills with cooldowns will be locked. (Passive skills not included)",
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
         "isBuff": false,
-        "type": "Debuff",
-        "chance": 100,
+        "type": "Neutral",
+        "chance": 20,
         "quantity": 1,
-        "note": "6th hit"
+        "note": ""
       }
     ],
     "multiplierFormula": "0.9*{ATK}",
@@ -163707,12 +163978,12 @@
     ],
     "effects": [
       {
-        "name": "Beneficial Effects Blocked",
-        "description": "All beneficial effects will be blocked",
+        "name": "Harmful Effect Removal Blocked",
+        "description": "Harmful effects cannot be removed while this effect is on. This effect will be removed first when a harmful effect removal skill is used, and other harmful effects can be removed afterwards. Does not apply to bosses.",
         "isBuff": false,
         "type": "Debuff",
         "chance": 100,
-        "quantity": 2,
+        "quantity": 1,
         "note": ""
       },
       {
@@ -163830,7 +164101,7 @@
   {
     "id": 5022,
     "name": "Kindling Pulse",
-    "description": "Grants Reflect Harmful Effect on itself for 2 turns, and then attacks all enemies 3 times. Each hit increases the duration of harmful effects by 1 turn with a 30% chance and decreases the duration of beneficial effects by 1 turn with a 30% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Continuous Damage.",
+    "description": "Grants Reflect Harmful Effect on itself for 2 turns, and then attacks all enemies 3 times. Each hit removes all beneficial effects with a 50% chance and inflicts Continuous Damage for 2 turns for each effect removed with a 50% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Continuous Damage.",
     "slot": 2,
     "cooltime": null,
     "hits": 1,
@@ -163886,8 +164157,8 @@
   },
   {
     "id": 5025,
-    "name": "Storm Grasp",
-    "description": "Attacks all enemies to block them from receiving beneficial effects for 2 turns.",
+    "name": "Brilliant Grasp",
+    "description": "Attacks all enemies to grant Suppression for 2 turns.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -163905,8 +164176,8 @@
   },
   {
     "id": 5026,
-    "name": "Storm Pulse",
-    "description": "Attacks all enemies 3 times. The first hit removes 1 beneficial effect with a 50% chance, the second hit decreases their Attack Power for 2 turns with a 50% chance, and the third hit increases the duration of harmful effects by 1 turn with a 50% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Beneficial Effects Blocked.",
+    "name": "Brilliant Pulse",
+    "description": "Attacks all enemies 3 times. The first and second hits inflict Continuous Damage for 2 turns with a 50% chance, and the last hit blocks enemies from removing harmful effects for 1 turn. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Suppression.",
     "slot": 2,
     "cooltime": null,
     "hits": 1,
@@ -163924,8 +164195,8 @@
   },
   {
     "id": 5027,
-    "name": "Storm Might",
-    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss attacks an enemy with no beneficial effects. When attacking enemies granted with Beneficial Effects Blocked, Chaos Force increases by the number of those enemies.",
+    "name": "Brilliant Might",
+    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss attacks an enemy granted with Harmful Effect Removal Blocked. When attacking enemies granted with Suppression, Chaos Force increases by the number of those enemies.",
     "slot": 3,
     "cooltime": null,
     "hits": 1,
@@ -163943,7 +164214,7 @@
   },
   {
     "id": 5028,
-    "name": "Storm Explosion",
+    "name": "Brilliant Explosion",
     "description": "Decreases the HP of all enemies by 1% per stack of Chaos Force, and then attacks all enemies with an attack that ignores all damage reduction effects. The damage dealt increases by 1% per stack of Chaos Force. This attack does not activate passive skills of the enemies.",
     "slot": 4,
     "cooltime": null,
@@ -164753,7 +165024,7 @@
   {
     "id": 5050,
     "name": "Final Lightning",
-    "description": "Attacks all enemies 2 times. Each hit ignores effects that resist death and stuns them for 1 turn. When attacking on your turn while [Final Lightning] is on cooldown, ignores effects that resist death and stuns the enemy for 1 turn with an 80% chance.",
+    "description": "Attacks all enemies 2 times. Each hit decreases their Attack Bar by 20% and stuns for 1 turn. When attacking on your turn while [Final Lightning] is on cooldown, decreases the Attack Bar by 20% and stuns for 1 turn with an 80% chance.",
     "slot": 3,
     "cooltime": 5,
     "hits": 2,
@@ -164762,17 +165033,17 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +15%",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
       {
-        "name": "Ignores Resist Death",
-        "description": "Ignores all effects that resist death",
+        "name": "Decrease ATB",
+        "description": "Reduces the enemy's attack gauge",
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": null,
+        "quantity": 20,
         "note": ""
       },
       {
@@ -164785,13 +165056,13 @@
         "note": ""
       },
       {
-        "name": "Ignores Resist Death",
-        "description": "Ignores all effects that resist death",
+        "name": "Decrease ATB",
+        "description": "Reduces the enemy's attack gauge",
         "isBuff": false,
         "type": "Neutral",
         "chance": 80,
-        "quantity": null,
-        "note": ""
+        "quantity": 20,
+        "note": "When attacking on your turn while [Final Lightning] is on cooldown"
       },
       {
         "name": "Stun",
@@ -164800,7 +165071,7 @@
         "type": "Debuff",
         "chance": 80,
         "quantity": 1,
-        "note": ""
+        "note": "When attacking on your turn while [Final Lightning] is on cooldown"
       }
     ],
     "multiplierFormula": "2.4*{ATK}",
@@ -165359,7 +165630,7 @@
   {
     "id": 5063,
     "name": "Strider's Counterattack (Passive)",
-    "description": "If your HP is full at the start of your turn, defends the ally with the lowest HP for 1 turn. In addition, when you counterattack, deals 100% increased damage and recovers the HP of all allies by 15%. [Automatic Effect]",
+    "description": "If your HP is at 80% or above at the start of your turn, defends the ally with the lowest HP for 1 turn. In addition, when you counterattack, deals 100% increased damage and recovers the HP of all allies by 15%. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 0,
@@ -165394,7 +165665,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If your HP is full at the start of your turn, defends the ally with the lowest HP"
+        "note": "If your HP is at 80% or above at the start of your turn, defends the ally with the lowest HP"
       }
     ],
     "multiplierFormula": "",
@@ -166681,8 +166952,8 @@
   },
   {
     "id": 5100,
-    "name": "Flash Grasp",
-    "description": "Attacks all enemies to block them from receiving beneficial effects for 2 turns.",
+    "name": "Blast Grasp",
+    "description": "Attacks all enemies to grant Irresistible for 2 turns.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -166700,8 +166971,8 @@
   },
   {
     "id": 5101,
-    "name": "Flash Pulse",
-    "description": "Attacks all enemies 3 times. The first hit removes 1 beneficial effect with a 50% chance, and the second and third hits block them from removing harmful effects for 2 turns with a 50% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Oblivion.",
+    "name": "Blast Pulse",
+    "description": "Attacks all enemies 3 times. The first hit steals 1 beneficial effect with a 50% chance, the second hit increases their chance of landing a Glancing Hit for 2 turns with a 50% chance, and the third hit grants Oblivion for 2 turns with a 50% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Irresistible.",
     "slot": 2,
     "cooltime": null,
     "hits": 1,
@@ -166719,8 +166990,8 @@
   },
   {
     "id": 5102,
-    "name": "Flash Might",
-    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss attacks an enemy with no beneficial effects. When attacking enemies granted with Beneficial Effects Blocked, Chaos Force increases by the number of those enemies.",
+    "name": "Blast Might",
+    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss attacks an enemy with no beneficial effects. When attacking enemies granted with Irresistible, Chaos Force increases by the number of those enemies.",
     "slot": 3,
     "cooltime": null,
     "hits": 1,
@@ -166738,7 +167009,7 @@
   },
   {
     "id": 5103,
-    "name": "Flash Explosion",
+    "name": "Blast Explosion",
     "description": "Decreases the HP of all enemies by 1% per stack of Chaos Force, and then attacks all enemies. The damage dealt increases by 1% per stack of Chaos Force. This attack does not activate passive skills of the enemies.",
     "slot": 4,
     "cooltime": null,
@@ -166757,8 +167028,8 @@
   },
   {
     "id": 5104,
-    "name": "Blast Grasp",
-    "description": "Attacks all enemies to grant Irresistible for 2 turns.",
+    "name": "Dark Grasp",
+    "description": "Attacks all enemies to decrease their Attack Power for 2 turns.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -166776,8 +167047,8 @@
   },
   {
     "id": 5105,
-    "name": "Blast Pulse",
-    "description": "Attacks all enemies 3 times. The first hit steals 1 beneficial effect with a 50% chance, the second hit increases their chance of landing a Glancing Hit for 2 turns with a 50% chance, and the third hit leaves a Branding effect for 2 turns with a 50% chance. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Irresistible.",
+    "name": "Dark Pulse",
+    "description": "Grants Reflect Damage and Increase Critical Resistance on itself for 2 turns, and then attacks all enemies 3 times. Gains 1 stack of Chaos Force whenever attacking an enemy granted with Decrease Attack Power.",
     "slot": 2,
     "cooltime": null,
     "hits": 1,
@@ -166795,8 +167066,8 @@
   },
   {
     "id": 5106,
-    "name": "Blast Might",
-    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss is granted with a beneficial effect. When attacking enemies granted with Irresistible, Chaos Force increases by the number of those enemies.",
+    "name": "Dark Might",
+    "description": "Attacks all enemies. Gains 5 stacks of Chaos Force if the boss is granted with a beneficial effect. When attacking enemies granted with Decrease Attack Power, Chaos Force increases by the number of those enemies.",
     "slot": 3,
     "cooltime": null,
     "hits": 1,
@@ -166814,7 +167085,7 @@
   },
   {
     "id": 5107,
-    "name": "Blast Explosion",
+    "name": "Dark Explosion",
     "description": "Decreases the HP of all enemies by 1% per stack of Chaos Force, and then attacks all enemies with an attack that ignores all damage reduction effects. The damage dealt increases by 1% per stack of Chaos Force. This attack does not activate passive skills of the enemies.",
     "slot": 4,
     "cooltime": null,
@@ -170604,7 +170875,7 @@
   {
     "id": 5240,
     "name": "Seed of Doom",
-    "description": "Attacks all enemies 2 times. Each hit ignores effects that resist death and stuns them for 1 turn. When attacking on your turn while [Seed of Doom] is on cooldown, ignores effects that resist death and stuns the enemy for 1 turn with an 80% chance.",
+    "description": "Attacks all enemies 2 times. Each hit decreases their Attack Bar by 20% and stuns for 1 turn. When attacking on your turn while [Seed of Doom] is on cooldown, decreases the Attack Bar by 20% and stuns for 1 turn with an 80% chance.",
     "slot": 3,
     "cooltime": 5,
     "hits": 2,
@@ -171210,7 +171481,7 @@
   {
     "id": 5253,
     "name": "Unsheathed Claws (Passive)",
-    "description": "If your HP is full at the start of your turn, defends the ally with the lowest HP for 1 turn. In addition, when you counterattack, deals 100% increased damage and recovers the HP of all allies by 15%. [Automatic Effect]",
+    "description": "If your HP is at 80% or above at the start of your turn, defends the ally with the lowest HP for 1 turn. In addition, when you counterattack, deals 100% increased damage and recovers the HP of all allies by 15%. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 0,
@@ -171245,7 +171516,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If your HP is full at the start of your turn, defends the ally with the lowest HP"
+        "note": "If your HP is at 80% or above at the start of your turn, defends the ally with the lowest HP"
       }
     ],
     "multiplierFormula": "",
@@ -172833,7 +173104,7 @@
     "description": "Grants Immunity on all allies for 1 turn and creates a Shield for 3 turns. The Shield amount is proportionate to your Attack Power.",
     "slot": 2,
     "cooltime": 4,
-    "hits": 1,
+    "hits": 0,
     "passive": false,
     "aoe": false,
     "random": false,
@@ -172874,7 +173145,7 @@
     "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
     "slot": 2,
     "cooltime": null,
-    "hits": 1,
+    "hits": 0,
     "passive": true,
     "aoe": false,
     "random": false,
@@ -172912,7 +173183,7 @@
     "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
     "slot": 2,
     "cooltime": null,
-    "hits": 1,
+    "hits": 0,
     "passive": true,
     "aoe": false,
     "random": false,
@@ -172991,7 +173262,7 @@
     "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
     "slot": 2,
     "cooltime": null,
-    "hits": 1,
+    "hits": 0,
     "passive": true,
     "aoe": false,
     "random": false,
@@ -173067,17 +173338,17 @@
   {
     "id": 5302,
     "name": "Vollzanbel",
-    "description": "Attacks all enemies 2 to 3 times. Each hit grants Unrevivable for 1 turn and absorbs their Attack Bar by 15%.",
+    "description": "Attacks all enemies 2 to 3 times. Each hit grants Unrevivable for 1 turn, inflicts Continuous Damage for 1 turn, and absorbs their Attack Bar by 15%.",
     "slot": 3,
     "cooltime": 4,
     "hits": 2,
     "passive": false,
     "aoe": true,
-    "random": true,
+    "random": false,
     "maxLevel": 4,
     "levelProgress": [
-      "Damage +10%",
-      "Damage +15%",
+      "Damage +10%\r",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -173098,6 +173369,15 @@
         "chance": null,
         "quantity": 15,
         "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
       }
     ],
     "multiplierFormula": "2.2*{ATK}",
@@ -173111,7 +173391,7 @@
     "name": "Begin Conquer",
     "description": "Attacks all enemies 3 times. Each hit removes 1 beneficial effect and grants Suppression for 1 turn.",
     "slot": 3,
-    "cooltime": 5,
+    "cooltime": 4,
     "hits": 3,
     "passive": false,
     "aoe": true,
@@ -173697,16 +173977,16 @@
   {
     "id": 5316,
     "name": "Zoltraak・Snipe",
-    "description": "Attacks all enemies to grant Irresistible for 2 turns. After attacking, you leave the battle until your next turn.",
+    "description": "Attacks all enemies to grant Irresistible for 2 turns, and then leaves the battle until your next turn. Increases the damage of [Zoltraak・Snipe] by 50%, up to 200%, each time this skill is used.",
     "slot": 3,
-    "cooltime": 5,
+    "cooltime": 4,
     "hits": 1,
     "passive": false,
     "aoe": true,
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +15%",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -173727,6 +174007,15 @@
         "chance": 100,
         "quantity": 1,
         "note": ""
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 50,
+        "note": "up to 200%, each time the skill is used"
       }
     ],
     "multiplierFormula": "4.8*{ATK}",
@@ -173765,7 +174054,7 @@
   {
     "id": 5318,
     "name": "Defensive Magic (Passive)",
-    "description": "When an ally (including yourself) takes fatal damage from an attack, offsets the damage, and then grants Invincible on the ally target for 1 turn. Afterwards, increases your Attack Bar by 50%. [Automatic Effect]",
+    "description": "When an ally (including yourself) takes fatal damage from an attack, offsets the damage, and then grants Invincible on the ally target for 1 turn. Afterwards, increases your Attack Speed for 2 turns and increases your Attack Bar by 50%. [Automatic Effect]",
     "slot": 3,
     "cooltime": 6,
     "hits": 0,
@@ -173803,6 +174092,15 @@
         "chance": 100,
         "quantity": 50,
         "note": "When an ally (including yourself) take fatal damage from an attack."
+      },
+      {
+        "name": "Increase ATK SPD",
+        "description": "The target's Attack Speed will be increased by 30%.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "When an ally (including yourself) takes fatal damage from an attack"
       }
     ],
     "multiplierFormula": "",
@@ -173857,7 +174155,7 @@
   {
     "id": 5320,
     "name": "Zoltraak・Heavy Fire",
-    "description": "Attacks all enemies to increase their chance of landing a Glancing Hit for 2 turns and decrease their Attack Bar by 30%.",
+    "description": "Attacks all enemies to increase their chance of landing a Glancing Hit for 2 turns and decrease their Attack Bar by 100%.",
     "slot": 3,
     "cooltime": 5,
     "hits": 1,
@@ -173866,7 +174164,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +15%",
+      "Damage +15%\r",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -173885,7 +174183,7 @@
         "isBuff": false,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 30,
+        "quantity": 100,
         "note": ""
       }
     ],
@@ -173898,7 +174196,7 @@
   {
     "id": 5321,
     "name": "Heavy Strike",
-    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 70%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -173907,9 +174205,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +5%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -173920,7 +174218,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If there is an ally with HP below 70%"
+        "note": "If there is an ally with HP below 60%"
       }
     ],
     "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
@@ -173933,7 +174231,7 @@
   {
     "id": 5322,
     "name": "Heavy Strike",
-    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 70%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -173942,9 +174240,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +5%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -173955,7 +174253,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If there is an ally with HP below 70%"
+        "note": "If there is an ally with HP below 60%"
       }
     ],
     "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
@@ -173968,7 +174266,7 @@
   {
     "id": 5323,
     "name": "Heavy Strike",
-    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 70%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -173977,9 +174275,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +5%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -173990,7 +174288,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If there is an ally with HP below 70%"
+        "note": "If there is an ally with HP below 60%"
       }
     ],
     "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
@@ -174003,7 +174301,7 @@
   {
     "id": 5324,
     "name": "Heavy Strike",
-    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 70%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -174012,9 +174310,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +5%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -174025,7 +174323,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If there is an ally with HP below 70%"
+        "note": "If there is an ally with HP below 60%"
       }
     ],
     "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
@@ -174038,7 +174336,7 @@
   {
     "id": 5325,
     "name": "Heavy Strike",
-    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 70%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
     "slot": 1,
     "cooltime": null,
     "hits": 1,
@@ -174047,9 +174345,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%",
-      "Damage +5%",
-      "Damage +5%",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
       "Damage +15%"
     ],
     "effects": [
@@ -174060,7 +174358,7 @@
         "type": "Buff",
         "chance": 100,
         "quantity": 1,
-        "note": "If there is an ally with HP below 70%"
+        "note": "If there is an ally with HP below 60%"
       }
     ],
     "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
@@ -174336,9 +174634,9 @@
   {
     "id": 5332,
     "name": "Cleaving Light!",
-    "description": "Attacks the enemy to deal damage proportionate to your MAX HP and additional damage equal to your HP lost. Enemies defeated by this attack cannot be revived during battle.",
+    "description": "Attacks the enemy to deal damage proportionate to your MAX HP and additional damage equal to your HP lost. Enemies defeated by this attack cannot be revived during battle. If no enemy is defeated, goes under the Threat state while enemies attack with a single-target skill 2 times.",
     "slot": 3,
-    "cooltime": 5,
+    "cooltime": 4,
     "hits": 1,
     "passive": false,
     "aoe": false,
@@ -174365,6 +174663,15 @@
         "chance": 100,
         "quantity": 1,
         "note": "Enemies defeated by this attack."
+      },
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "If no enemy is defeated"
       }
     ],
     "multiplierFormula": "0.22*{MAX HP}",
@@ -174379,7 +174686,7 @@
     "description": "Increases your Attack Bar by 20% whenever you are attacked by the enemy. In addition, increases the damage you deal to enemies as the total HP condition of all allies worsens, and by 100% per defeated ally. The increase in damage is limited to 200%. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
-    "hits": 1,
+    "hits": 0,
     "passive": true,
     "aoe": false,
     "random": false,
@@ -174453,7 +174760,7 @@
   {
     "id": 5335,
     "name": "Inheriting Master's Will (Passive)",
-    "description": "Increases your Attack Bar by 20% when using [Heavy Strike], and deals additional damage equal to 15% of your MAX HP when using [Lightning Strike!]. In addition, removes 1 harmful effect granted on yourself when you gain a turn with less than 50% HP. [Automatic Effect]",
+    "description": "Increases your Attack Bar by 20% when using [Heavy Strike], and deals additional damage equal to 10% of your MAX HP when using [Lightning Strike!]. In addition, removes 1 harmful effect granted on yourself when you gain a turn with less than 50% HP. [Automatic Effect]",
     "slot": 3,
     "cooltime": null,
     "hits": 0,
@@ -174478,7 +174785,7 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 15,
+        "quantity": 10,
         "note": "When using [Lightning Strike!]"
       },
       {
@@ -175868,9 +176175,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
       "Effect Rate +15%"
     ],
     "effects": [
@@ -175902,9 +176209,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
       "Effect Rate +15%"
     ],
     "effects": [
@@ -175936,9 +176243,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
       "Effect Rate +15%"
     ],
     "effects": [
@@ -175970,9 +176277,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
       "Effect Rate +15%"
     ],
     "effects": [
@@ -176004,9 +176311,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
       "Effect Rate +15%"
     ],
     "effects": [
@@ -176038,10 +176345,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
-      "Effect Rate +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176100,9 +176407,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%\r",
-      "Effect Rate +10%\r",
-      "Effect Rate +10%\r",
+      "Damage +10%",
+      "Effect Rate +10%",
+      "Effect Rate +10%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176143,9 +176450,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%\r",
-      "Effect Rate +10%\r",
-      "Effect Rate +10%\r",
+      "Damage +10%",
+      "Effect Rate +10%",
+      "Effect Rate +10%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176186,9 +176493,9 @@
     "random": false,
     "maxLevel": 5,
     "levelProgress": [
-      "Damage +10%\r",
-      "Effect Rate +10%\r",
-      "Effect Rate +10%\r",
+      "Damage +10%",
+      "Effect Rate +10%",
+      "Effect Rate +10%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176229,10 +176536,10 @@
     "random": false,
     "maxLevel": 6,
     "levelProgress": [
-      "Damage +5%\r",
-      "Effect Rate +5%\r",
-      "Damage +15%\r",
-      "Effect Rate +15%\r",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176331,7 +176638,7 @@
   {
     "id": 5405,
     "name": "Squash",
-    "description": "Attacks all enemies to stun for 1 turn and absorb their Attack Bar. The damage is proportionate to your MAX HP. The fewer enemies there are, the greater the damage dealt and the amount of Attack Bar absorbed. In addition, increases your MAX HP by 20%, up to 100%, each time this skill is used.",
+    "description": "Attacks all enemies to stun for 1 turn and absorb their Attack Bar. The damage is proportionate to your MAX HP. The fewer enemies there are, the greater the damage dealt and the amount of Attack Bar absorbed. In addition, increases your MAX HP by 70%, up to 350%, each time this skill is used.",
     "slot": 3,
     "cooltime": 5,
     "hits": 1,
@@ -176368,8 +176675,8 @@
         "isBuff": true,
         "type": "Neutral",
         "chance": 100,
-        "quantity": 20,
-        "note": "Up to 100%, each time this skill is used"
+        "quantity": 70,
+        "note": "Up to 350%, each time this skill is used"
       }
     ],
     "multiplierFormula": "{MAX HP}*(0.17*{Alive Enemies} + 0.23)/{Alive Enemies}",
@@ -176391,7 +176698,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%\r",
+      "Damage +20%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176441,7 +176748,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%\r",
+      "Damage +20%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176491,7 +176798,7 @@
     "random": false,
     "maxLevel": 3,
     "levelProgress": [
-      "Damage +20%\r",
+      "Damage +20%",
       "Cooltime Turn -1"
     ],
     "effects": [
@@ -176556,5 +176863,2587 @@
       "MAX HP"
     ],
     "source": "https://swarfarm.com/api/v2/skills/5408/"
+  },
+  {
+    "id": 5409,
+    "name": "Skyward Blade",
+    "description": "Attacks the enemy to increase its chance of landing a Glancing Hit for 2 turns with a 50% chance. The damage is proportionate to the enemy's MAX HP.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Increase Glancing Hit Chance",
+        "description": "The chance of landing a glancing hit will be increased by 50%. Glancing Hits will decrease the damage by 30% and if the attacker has attribute disadvantage, damage will be decreased additionally by 16%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "2.9*{ATK} + 0.06*{Target MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "Target MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5409/"
+  },
+  {
+    "id": 5410,
+    "name": "Skyward Charge",
+    "description": "Increases the Defense of all allies for 2 turns, and then attacks the enemy to decrease its Attack Power for 2 turns with an 80% chance. The damage is proportionate to the enemy's MAX HP.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +10%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Increase DEF",
+        "description": "The target's defense will be increased by 70%.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Decrease ATK",
+        "description": "The target's Attack Power will be decreased by 50%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 80,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.5*{ATK} + 0.1*{Target MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "Target MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5410/"
+  },
+  {
+    "id": 5411,
+    "name": "Skyborne Knight (Passive)",
+    "description": "Decreases the damage that other allies receive by 20% and increases the damage you deal to the boss by 100%. This does not accumulate with other damage reduction effects. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 20,
+        "note": "by 20%, excludes yourself"
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "To the boss by 100%"
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5411/"
+  },
+  {
+    "id": 5412,
+    "name": "Mana Beam",
+    "description": "Attacks the enemy to decrease its Defense for 2 turns with a 50% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5412/"
+  },
+  {
+    "id": 5413,
+    "name": "Mana Beam",
+    "description": "Attacks the enemy to decrease its Defense for 2 turns with a 50% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5413/"
+  },
+  {
+    "id": 5414,
+    "name": "Mana Beam",
+    "description": "Attacks the enemy to decrease its Defense for 2 turns with a 50% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5414/"
+  },
+  {
+    "id": 5415,
+    "name": "Mana Beam",
+    "description": "Attacks the enemy to decrease its Defense for 2 turns with a 50% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5415/"
+  },
+  {
+    "id": 5416,
+    "name": "Mana Beam",
+    "description": "Attacks the enemy to decrease its Defense for 2 turns with a 50% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5416/"
+  },
+  {
+    "id": 5417,
+    "name": "Pulse Shield",
+    "description": "Grants Immunity on all allies for 1 turn and creates a Shield for 3 turns. The Shield amount is proportionate to your Attack Power.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 0,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Shield +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Immunity",
+        "description": "The target will gain immunity against all harmful effects.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": null,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Shield",
+        "description": "The Shield will absorb a fixed amount of damage.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": null,
+        "quantity": 3,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "2.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5417/"
+  },
+  {
+    "id": 5418,
+    "name": "Mana Detection (Passive)",
+    "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
+    "slot": 2,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Recovery +20%"
+    ],
+    "effects": [
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 10,
+        "note": "After you attack, per enemy granted with a harmful effect."
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 25,
+        "note": "When an enemy granted with a harmful effect gains a turn"
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5418/"
+  },
+  {
+    "id": 5419,
+    "name": "Mana Detection (Passive)",
+    "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
+    "slot": 2,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Recovery +20%"
+    ],
+    "effects": [
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 10,
+        "note": "After you attack, per enemy granted with a harmful effect."
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 25,
+        "note": "When an enemy granted with a harmful effect gains a turn"
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5419/"
+  },
+  {
+    "id": 5420,
+    "name": "Pulse Shield",
+    "description": "Grants Immunity on all allies for 1 turn and creates a Shield for 3 turns. The Shield amount is proportionate to your Attack Power.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 0,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Shield +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Immunity",
+        "description": "The target will gain immunity against all harmful effects.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": null,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Shield",
+        "description": "The Shield will absorb a fixed amount of damage.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": null,
+        "quantity": 3,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "2.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5420/"
+  },
+  {
+    "id": 5421,
+    "name": "Mana Detection (Passive)",
+    "description": "After you attack, recovers your HP by 10% per enemy granted with a harmful effect among the targets you attacked. In addition, when an enemy granted with a harmful effect gains a turn, increases your Attack Bar by 25%. [Automatic Effect]",
+    "slot": 2,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Recovery +20%"
+    ],
+    "effects": [
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 10,
+        "note": "After you attack, per enemy granted with a harmful effect."
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 25,
+        "note": "When an enemy granted with a harmful effect gains a turn"
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5421/"
+  },
+  {
+    "id": 5422,
+    "name": "Mana Beam・Barrier Scan",
+    "description": "Attacks the enemy to deal damage that ignores its Defense. Grants Endure on yourself for 1 turn if the enemy is defeated by this attack.",
+    "slot": 3,
+    "cooltime": 5,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Damage +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Ignore DEF",
+        "description": "Attack will ignore the target's defense.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": null,
+        "note": ""
+      },
+      {
+        "name": "Endure",
+        "description": "The target's HP will not drop below 1 even when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 1,
+        "quantity": null,
+        "note": "If the enemy is defeated by this attack."
+      }
+    ],
+    "multiplierFormula": "3.7*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5422/"
+  },
+  {
+    "id": 5423,
+    "name": "Arcane Discharge",
+    "description": "Attacks all enemies 2 to 3 times. Each hit grants Unrevivable for 1 turn, inflicts Continuous Damage for 1 turn, and absorbs their Attack Bar by 15%.",
+    "slot": 3,
+    "cooltime": 4,
+    "hits": 2,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 4,
+    "levelProgress": [
+      "Damage +10%\r",
+      "Damage +15%\r",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Unrevivable",
+        "description": "Monsters under this effect cannot be revived during battle. Does not apply to bosses.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": null,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Absorb ATB",
+        "description": "Steal ATB from the enemy and add it to yourself",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 15,
+        "note": ""
+      },
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "2.2*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5423/"
+  },
+  {
+    "id": 5424,
+    "name": "Arcane Thunderbolt",
+    "description": "Attacks all enemies 3 times. Each hit removes 1 beneficial effect and grants Suppression for 1 turn.",
+    "slot": 3,
+    "cooltime": 4,
+    "hits": 3,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 4,
+    "levelProgress": [
+      "Damage +10%",
+      "Damage +10%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Suppression",
+        "description": "The HP is reduced by 50% of the MAX HP if the target uses a skill with cooldown time, and the MAX cooldown time of the used skill is increased by 3 turns.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "1.6*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5424/"
+  },
+  {
+    "id": 5425,
+    "name": "Arcane Counter (Passive)",
+    "description": "When you are attacked during the enemy's turn, offsets the damage with a 40% chance. If the offset succeeds, attacks all enemies to stun for 1 turn. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Damage +20%"
+    ],
+    "effects": [
+      {
+        "name": "Offset Damage",
+        "description": "Offset/Nullifies the damage taken",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 40,
+        "quantity": 100,
+        "note": "When you are attacked during the enemy's turn"
+      },
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If the offset succeeds"
+      }
+    ],
+    "multiplierFormula": "3.6*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5425/"
+  },
+  {
+    "id": 5426,
+    "name": "Unstable Destruction Pulse",
+    "description": "Attacks all enemies to grant Silence for 1 turn and Seal for 1 turn, and resets their Attack Bar.",
+    "slot": 3,
+    "cooltime": 5,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 4,
+    "levelProgress": [
+      "Damage +10%",
+      "Damage +10%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Silence",
+        "description": "Skills with cooldowns will be locked. (Passive skills not included)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Seal",
+        "description": "While under the Seal state, set effects of Despair, Vampire, Violent, Nemesis, Revenge, Destroy, and Seal Runes are not activated.",
+        "isBuff": true,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Decrease ATB",
+        "description": "Reduces the enemy's attack gauge",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 100,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "5.2*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5426/"
+  },
+  {
+    "id": 5427,
+    "name": "Mana Particle Cannon",
+    "description": "Attacks the enemy to remove 1 beneficial effect with a 50% chance. Increases your Attack Bar by 30% if all your skills are on cooldown.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 30,
+        "note": "If all your skills are on cooldown."
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5427/"
+  },
+  {
+    "id": 5428,
+    "name": "Mana Particle Cannon",
+    "description": "Attacks the enemy to remove 1 beneficial effect with a 50% chance. Increases your Attack Bar by 30% if all your skills are on cooldown.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 30,
+        "note": "If all your skills are on cooldown."
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5428/"
+  },
+  {
+    "id": 5429,
+    "name": "Mana Particle Cannon",
+    "description": "Attacks the enemy to remove 1 beneficial effect with a 50% chance. Increases your Attack Bar by 30% if all your skills are on cooldown.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 30,
+        "note": "If all your skills are on cooldown."
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5429/"
+  },
+  {
+    "id": 5430,
+    "name": "Mana Particle Cannon",
+    "description": "Attacks the enemy to remove 1 beneficial effect with a 50% chance. Increases your Attack Bar by 30% if all your skills are on cooldown.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 30,
+        "note": "If all your skills are on cooldown."
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5430/"
+  },
+  {
+    "id": 5431,
+    "name": "Mana Particle Cannon",
+    "description": "Attacks the enemy to remove 1 beneficial effect with a 50% chance. Increases your Attack Bar by 30% if all your skills are on cooldown.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 30,
+        "note": "If all your skills are on cooldown."
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5431/"
+  },
+  {
+    "id": 5432,
+    "name": "Mana Particle Cannon・Barrage",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 30% chance each. Increases your Attack Bar by 35% whenever this attack lands as a Critical Hit.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 3,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 35,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5432/"
+  },
+  {
+    "id": 5433,
+    "name": "Mana Particle Cannon・Bombardment",
+    "description": "Attacks all enemies 2 times. Each hit decreases their Attack Power for 2 turns with a 50% chance and blocks them from receiving beneficial effects for 2 turns with a 50% chance. In addition, increases your Attack Bar by 15% for each harmful effect granted on the enemies after the attack.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 2,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease ATK",
+        "description": "The target's Attack Power will be decreased by 50%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Beneficial Effects Blocked",
+        "description": "All beneficial effects will be blocked",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 15,
+        "note": "For each harmful effect granted on the enemies after the attack."
+      }
+    ],
+    "multiplierFormula": "1.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5433/"
+  },
+  {
+    "id": 5434,
+    "name": "Mana Particle Cannon・Barrage",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 30% chance each. Increases your Attack Bar by 35% whenever this attack lands as a Critical Hit.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 3,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 35,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5434/"
+  },
+  {
+    "id": 5435,
+    "name": "Mana Particle Cannon・Bombardment",
+    "description": "Attacks all enemies 2 times. Each hit decreases their Attack Power for 2 turns with a 50% chance and blocks them from receiving beneficial effects for 2 turns with a 50% chance. In addition, increases your Attack Bar by 15% for each harmful effect granted on the enemies after the attack.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 2,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease ATK",
+        "description": "The target's Attack Power will be decreased by 50%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Beneficial Effects Blocked",
+        "description": "All beneficial effects will be blocked",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 15,
+        "note": "For each harmful effect granted on the enemies after the attack."
+      }
+    ],
+    "multiplierFormula": "1.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5435/"
+  },
+  {
+    "id": 5436,
+    "name": "Mana Particle Cannon・Barrage",
+    "description": "Attacks the enemy 3 times to decrease its Defense for 2 turns with a 30% chance each. Increases your Attack Bar by 35% whenever this attack lands as a Critical Hit.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 3,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": null,
+        "quantity": 35,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5436/"
+  },
+  {
+    "id": 5437,
+    "name": "Mana Particle Cannon・Snipe",
+    "description": "Attacks all enemies to grant Irresistible for 2 turns, and then leaves the battle until your next turn. Increases the damage of [Mana Particle Cannon・Snipe] by 50%, up to 200%, each time this skill is used.",
+    "slot": 3,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Damage +15%\r",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Irresistible",
+        "description": "The target under the Irresistible effect cannot resist any types of harmful effects.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Leave Battle",
+        "description": "After attacking, you leave the battle until your next turn.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 50,
+        "note": "up to 200%, each time the skill is used"
+      }
+    ],
+    "multiplierFormula": "4.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5437/"
+  },
+  {
+    "id": 5438,
+    "name": "Residual Mana (Passive)",
+    "description": "Decreases the enemy's Attack Speed for 1 turn when you attack. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Decrease ATK SPD",
+        "description": "The target's Attack Speed will be decreased by 30%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5438/"
+  },
+  {
+    "id": 5439,
+    "name": "Safety Barrier (Passive)",
+    "description": "When an ally (including yourself) takes fatal damage from an attack, offsets the damage, and then grants Invincible on the ally target for 1 turn. Afterwards, increases your Attack Speed for 2 turns and increases your Attack Bar by 50%. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": 6,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Offset Damage",
+        "description": "Offset/Nullifies the damage taken",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "When an ally (including yourself) take fatal damage from an attack."
+      },
+      {
+        "name": "Invincible",
+        "description": "The target will be invincible and receive no damage.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "When an ally (including yourself) take fatal damage from an attack."
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 50,
+        "note": "When an ally (including yourself) take fatal damage from an attack."
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5439/"
+  },
+  {
+    "id": 5440,
+    "name": "Safety Protocol (Passive)",
+    "description": "Grants Reflect Harmful Effect on all allies for 1 turn at the start of your turn. In addition, increases your Attack Bar by 5% whenever an ally (including yourself) is attacked and decreases the damage other allies receive by 10%. This does not accumulate with other damage reduction effects. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Reflect Harmful Effect",
+        "description": "Reflects harmful effects granted on the Monster excluding inability effects.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "At the start of your turn"
+      },
+      {
+        "name": "Decrease Damage",
+        "description": "Decreases damage received by a certain amount",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 10,
+        "note": "Other allies (excludes yourself)"
+      },
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 5,
+        "note": "For each harmful effect granted on the enemies after the attack."
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5440/"
+  },
+  {
+    "id": 5441,
+    "name": "Mana Particle Cannon・Heavy Fire",
+    "description": "Attacks all enemies to increase their chance of landing a Glancing Hit for 2 turns and decrease their Attack Bar by 100%.",
+    "slot": 3,
+    "cooltime": 5,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Damage +15%\r",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Increase Glancing Hit Chance",
+        "description": "The chance of landing a glancing hit will be increased by 50%. Glancing Hits will decrease the damage by 30% and if the attacker has attribute disadvantage, damage will be decreased additionally by 16%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Decrease ATB",
+        "description": "Reduces the enemy's attack gauge",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "4.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5441/"
+  },
+  {
+    "id": 5442,
+    "name": "Dash Smash",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If there is an ally with HP below 60%"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5442/"
+  },
+  {
+    "id": 5443,
+    "name": "Dash Smash",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If there is an ally with HP below 60%"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5443/"
+  },
+  {
+    "id": 5444,
+    "name": "Dash Smash",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If there is an ally with HP below 60%"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5444/"
+  },
+  {
+    "id": 5445,
+    "name": "Dash Smash",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If there is an ally with HP below 60%"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5445/"
+  },
+  {
+    "id": 5446,
+    "name": "Dash Smash",
+    "description": "Attacks the enemy to deal damage that increases according to your MAX HP. Afterwards, if there is an ally with HP below 60%, goes under the Threat state while enemies attack with a single-target skill 1 time.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 5,
+    "levelProgress": [
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +5%\r",
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "If there is an ally with HP below 60%"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK} + 0.17*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5446/"
+  },
+  {
+    "id": 5447,
+    "name": "Jump Smash",
+    "description": "Attacks all enemies to stun for 1 turn with a 50% chance, dealing damage that increases according to your MAX HP. Recovers your HP by 5% per stunned enemy after the attack.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 5,
+        "note": "Per enemy stunned after the attack"
+      }
+    ],
+    "multiplierFormula": "1.2*{ATK} + 0.21*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5447/"
+  },
+  {
+    "id": 5448,
+    "name": "Tornado Swing",
+    "description": "Attacks all enemies to remove 1 beneficial effect with a 50% chance and provoke for 1 turn with an 80% chance. The damage increases according to your MAX HP.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Provoke",
+        "description": "The target is forced to attack the Monster that is provoked.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 80,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "1.5*{ATK} + 0.19*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5448/"
+  },
+  {
+    "id": 5449,
+    "name": "Tornado Swing",
+    "description": "Attacks all enemies to remove 1 beneficial effect with a 50% chance and provoke for 1 turn with an 80% chance. The damage increases according to your MAX HP.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Provoke",
+        "description": "The target is forced to attack the Monster that is provoked.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 80,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "1.5*{ATK} + 0.19*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5449/"
+  },
+  {
+    "id": 5450,
+    "name": "Tornado Swing",
+    "description": "Attacks all enemies to remove 1 beneficial effect with a 50% chance and provoke for 1 turn with an 80% chance. The damage increases according to your MAX HP.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Damage +15%",
+      "Effect Rate +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Remove Buff",
+        "description": "Removes one or more beneficial effects from target monster(s)",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Provoke",
+        "description": "The target is forced to attack the Monster that is provoked.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 80,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "1.5*{ATK} + 0.19*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5450/"
+  },
+  {
+    "id": 5451,
+    "name": "Jump Smash",
+    "description": "Attacks all enemies to stun for 1 turn with a 50% chance, dealing damage that increases according to your MAX HP. Recovers your HP by 5% per stunned enemy after the attack.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Heal",
+        "description": "Increases ally's HP",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 5,
+        "note": "Per enemy stunned after the attack"
+      }
+    ],
+    "multiplierFormula": "1.2*{ATK} + 0.21*{MAX HP}",
+    "scalesWith": [
+      "ATK",
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5451/"
+  },
+  {
+    "id": 5452,
+    "name": "Unyielding Axe (Passive)",
+    "description": "Decreases the damage taken from enemies by up to 50% as your HP condition worsens. Grants Endure on yourself for 1 turn when your HP falls below 50% from above 50%. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 1,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Decrease Damage",
+        "description": "Decreases damage received by a certain amount",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 50,
+        "note": "Up to 50% as your HP condition worsens"
+      },
+      {
+        "name": "Endure",
+        "description": "The target's HP will not drop below 1 even when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 1,
+        "note": "When your HP falls below 50% from above 50%."
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5452/"
+  },
+  {
+    "id": 5453,
+    "name": "Ignition Swing",
+    "description": "Attacks the enemy to deal damage proportionate to your MAX HP and additional damage equal to your HP lost. Enemies defeated by this attack cannot be revived during battle. If no enemy is defeated, goes under the Threat state while enemies attack with a single-target skill 2 times.",
+    "slot": 3,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "100% of your lost HP"
+      },
+      {
+        "name": "Anti-Revive",
+        "description": "Prevents an enemy from being resurrected after being killed.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": "Enemies defeated by this attack."
+      },
+      {
+        "name": "Threat",
+        "description": "The enemy can only attack the target under the Threat state when using the attack skill. The duration of the Threat will be reduced only by skills that attack a single enemy target. The target under the Threat state will be inflicted with 15% less damage when attacked.",
+        "isBuff": true,
+        "type": "Buff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "If no enemy is defeated"
+      }
+    ],
+    "multiplierFormula": "0.22*{MAX HP}",
+    "scalesWith": [
+      "MAX HP"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5453/"
+  },
+  {
+    "id": 5454,
+    "name": "Unwavering Axe (Passive)",
+    "description": "Increases your Attack Bar by 20% whenever you are attacked by the enemy. In addition, increases the damage you deal to enemies as the total HP condition of all allies worsens, and by 100% per defeated ally. The increase in damage is limited to 200%. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 20,
+        "note": "When you are attacked by the enemy"
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "As the total HP condition of all allies worsens, and by 100% per defeated ally. The increase in damage is limited to 200%."
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5454/"
+  },
+  {
+    "id": 5455,
+    "name": "Overcharge Axe",
+    "description": "Attacks all enemies 3 times to decrease their Defense for 2 turns with a 30% chance each. Destroys the enemy's MAX HP by 20% of the damage dealt.",
+    "slot": 3,
+    "cooltime": 5,
+    "hits": 3,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Damage +20%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Destroy HP",
+        "description": "Destroys the enemy's MAX HP",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 20,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "1.5*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5455/"
+  },
+  {
+    "id": 5456,
+    "name": "Overpower (Passive)",
+    "description": "Increases your Attack Bar by 20% when using [Dash Smash], and deals additional damage equal to 10% of your MAX HP when using [Jump Smash]. In addition, removes 1 harmful effect granted on yourself when you gain a turn with less than 50% HP. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Increase ATB",
+        "description": "The ATK bar of ally monsters is filled by a set amount. This allows ally monsters to attack again sooner.",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 20,
+        "note": "When using [Heavy Strike]"
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 10,
+        "note": "When using [Lightning Strike!]"
+      },
+      {
+        "name": "Cleanse",
+        "description": "Removes one or more debuffs",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": "When you gain a turn with less than 50% HP"
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5456/"
+  },
+  {
+    "id": 5457,
+    "name": "Dimension Slash",
+    "description": "Attacks the enemy to stun for 1 turn with a 30% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5457/"
+  },
+  {
+    "id": 5458,
+    "name": "Dimension Slash",
+    "description": "Attacks the enemy to stun for 1 turn with a 30% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5458/"
+  },
+  {
+    "id": 5459,
+    "name": "Dimension Slash",
+    "description": "Attacks the enemy to stun for 1 turn with a 30% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5459/"
+  },
+  {
+    "id": 5460,
+    "name": "Dimension Slash",
+    "description": "Attacks the enemy to stun for 1 turn with a 30% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5460/"
+  },
+  {
+    "id": 5461,
+    "name": "Dimension Slash",
+    "description": "Attacks the enemy to stun for 1 turn with a 30% chance.",
+    "slot": 1,
+    "cooltime": null,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 30,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "3.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5461/"
+  },
+  {
+    "id": 5462,
+    "name": "Dimension Slash・Flurry",
+    "description": "Attacks all enemies 2 times. The first hit decreases their Defense for 2 turns with a 50% chance, and the second hit disturbs HP recovery for 2 turns with a 50% chance.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 2,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +10%",
+      "Damage +10%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": "1st hit"
+      },
+      {
+        "name": "Unrecoverable",
+        "description": "The target's HP cannot be recovered.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": "2nd hit"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5462/"
+  },
+  {
+    "id": 5463,
+    "name": "Dimension Slash・Ambush",
+    "description": "Attacks the enemy to stun for 1 turn with a 70% chance and leave a Branding effect for 2 turns with a 70% chance.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Brand",
+        "description": "The target will receive 25% increased damage.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "5.6*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5463/"
+  },
+  {
+    "id": 5464,
+    "name": "Dimension Slash・Ambush",
+    "description": "Attacks the enemy to stun for 1 turn with a 70% chance and leave a Branding effect for 2 turns with a 70% chance.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Brand",
+        "description": "The target will receive 25% increased damage.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "5.6*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5464/"
+  },
+  {
+    "id": 5465,
+    "name": "Dimension Slash・Ambush",
+    "description": "Attacks the enemy to stun for 1 turn with a 70% chance and leave a Branding effect for 2 turns with a 70% chance.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 6,
+    "levelProgress": [
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +15%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Brand",
+        "description": "The target will receive 25% increased damage.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 2,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "5.6*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5465/"
+  },
+  {
+    "id": 5466,
+    "name": "Dimension Slash・Flurry",
+    "description": "Attacks all enemies 2 times. The first hit decreases their Defense for 2 turns with a 50% chance, and the second hit disturbs HP recovery for 2 turns with a 50% chance.",
+    "slot": 2,
+    "cooltime": 4,
+    "hits": 2,
+    "passive": false,
+    "aoe": true,
+    "random": false,
+    "maxLevel": 7,
+    "levelProgress": [
+      "Damage +5%",
+      "Effect Rate +5%",
+      "Damage +10%",
+      "Damage +10%",
+      "Effect Rate +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": "1st hit"
+      },
+      {
+        "name": "Unrecoverable",
+        "description": "The target's HP cannot be recovered.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 50,
+        "quantity": 2,
+        "note": "2nd hit"
+      }
+    ],
+    "multiplierFormula": "1.7*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5466/"
+  },
+  {
+    "id": 5467,
+    "name": "Giant Killer (Passive)",
+    "description": "Deals damage that ignores all beneficial effects that reduce damage taken when you attack. In addition, if the enemy's MAX HP is higher than yours, increases your Critical Rate to 100%. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Ignore Damage Reduction",
+        "description": "Ignores damage reduction effects",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": null,
+        "note": "When you attack"
+      },
+      {
+        "name": "Increase Attack Critical Chance",
+        "description": "Attack has increased Critical Chance",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 100,
+        "note": "If the enemy's MAX HP is higher than yours."
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5467/"
+  },
+  {
+    "id": 5468,
+    "name": "Dimension Slash・Havoc",
+    "description": "Attacks the enemy 3 times to inflict 1 Continuous Damage for 2 turns each. If the target is not a boss, deals fixed damage equal to 5% of its MAX HP for each Continuous Damage granted on the target.",
+    "slot": 3,
+    "cooltime": 5,
+    "hits": 3,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Continuous DMG",
+        "description": "The target's HP will be damaged by 5% of the MAX HP whenever the target's turn returns. (Ignores Defense)",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Increase Damage",
+        "description": "Increases Damage under certain conditions",
+        "isBuff": true,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 5,
+        "note": "If the target is not a boss, 5% of it's MAX HP for each Continuous Damage granted on the target"
+      }
+    ],
+    "multiplierFormula": "2.1*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5468/"
+  },
+  {
+    "id": 5469,
+    "name": "Dimension Shatter (Passive)",
+    "description": "When attacking on your turn, attacks the target 2 to 3 more times to decrease its Defense for 2 turns. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 2,
+    "levelProgress": [
+      "Damage +15%"
+    ],
+    "effects": [
+      {
+        "name": "Additional Attack",
+        "description": "Attacks an additional time on the same turn.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 2,
+        "note": "When attacking on your turn"
+      },
+      {
+        "name": "Decrease DEF",
+        "description": "The target's Defense will be decreased by 70%.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 2,
+        "note": "When attacking on your turn"
+      }
+    ],
+    "multiplierFormula": "0.8*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5469/"
+  },
+  {
+    "id": 5470,
+    "name": "Dimension Bind",
+    "description": "Attacks the enemy to stun for 1 turn and block the target from removing harmful effects for 1 turn. This effect cannot be resisted.",
+    "slot": 3,
+    "cooltime": 4,
+    "hits": 1,
+    "passive": false,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 3,
+    "levelProgress": [
+      "Damage +15%",
+      "Cooltime Turn -1"
+    ],
+    "effects": [
+      {
+        "name": "Stun",
+        "description": "The target will be stunned and won't be able to attack.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      },
+      {
+        "name": "Harmful Effect Removal Blocked",
+        "description": "Harmful effects cannot be removed while this effect is on. This effect will be removed first when a harmful effect removal skill is used, and other harmful effects can be removed afterwards. Does not apply to bosses.",
+        "isBuff": false,
+        "type": "Debuff",
+        "chance": 70,
+        "quantity": 2,
+        "note": ""
+      },
+      {
+        "name": "Ignore Resistance",
+        "description": "Bypasses all enemy resistances when applying effects.",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": null,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "7.2*{ATK}",
+    "scalesWith": [
+      "ATK"
+    ],
+    "source": "https://swarfarm.com/api/v2/skills/5470/"
+  },
+  {
+    "id": 5471,
+    "name": "Dimensional Memory (Passive)",
+    "description": "Grants 1 random harmful effect that was applied in the current battle on the enemy for 1 turn whenever you attack. [Automatic Effect]",
+    "slot": 3,
+    "cooltime": null,
+    "hits": 0,
+    "passive": true,
+    "aoe": false,
+    "random": false,
+    "maxLevel": 1,
+    "levelProgress": [],
+    "effects": [
+      {
+        "name": "Random Harmful Effect in Battle",
+        "description": "Grants a random harmful effect that was applied on the current battle",
+        "isBuff": false,
+        "type": "Neutral",
+        "chance": 100,
+        "quantity": 1,
+        "note": ""
+      }
+    ],
+    "multiplierFormula": "",
+    "scalesWith": [],
+    "source": "https://swarfarm.com/api/v2/skills/5471/"
   }
 ]

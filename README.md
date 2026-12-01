@@ -89,7 +89,7 @@ produção.
 
 O site contém **133 defesas**, sendo 127 documentadas e 6 demonstrativas, além
 de 24 definições de ofensiva que resolvem 41 confrontos. O catálogo importado
-contém 3.099 formas de monstros. Os matchups e as sugestões de runas são pontos
+contém 3.142 formas de monstros. Os matchups e as sugestões de runas são pontos
 de partida, **não estratégias competitivas validadas**, e não apresentam
 estatísticas de vitória.
 
